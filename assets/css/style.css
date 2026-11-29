@@ -588,10 +588,11 @@ h1 *, h2 *, h3 *, .manuscrit *, .subtitle * { font-family: inherit; }
 .source-avis { margin-top: 16px; font-size: 0.85rem; color: #666; }
 /* Photos */
 .hero-inner img.photo-composee { box-shadow: none; border-radius: 0; height: auto; }
-.photo-apropos { float: right; width: 300px; max-width: 42%; height: auto; margin: 0 0 16px 28px; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+.photo-apropos { float: right; width: 300px; max-width: 42%; height: auto; margin: 0 0 16px 28px; }
 .duo-photos { margin: 24px 0; }
 .duo-photos img { width: 100%; height: auto; border-radius: 10px; }
 #apropos .container::after { content: ""; display: block; clear: both; }
 @media (max-width: 768px) {
     .photo-apropos { float: none; display: block; width: 100%; max-width: 100%; margin: 0 0 20px; }
 }
+.hero-inner img { height: auto; max-height: 640px; object-fit: cover; }
