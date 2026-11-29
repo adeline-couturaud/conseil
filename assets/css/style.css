@@ -620,3 +620,19 @@ h1 *, h2 *, h3 *, .manuscrit *, .subtitle * { font-family: inherit; }
     nav.menu-ouvert .nav-links a:last-child { border-bottom: none; }
     nav.menu-ouvert .nav-links a::after { display: none; }
 }
+/* Pied de page */
+footer { text-align: left; padding: 40px 20px 20px; }
+.footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+.footer-titre { font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; color: #9b0047; margin-bottom: 8px; }
+footer p { margin-bottom: 8px; }
+.reseaux a { font-size: 1.5rem; margin-right: 14px; color: #174d46; }
+.reseaux a:hover { color: #9b0047; text-decoration: none; }
+.footer-bas { max-width: 1200px; margin: 20px auto 0; padding-top: 16px; border-top: 1px solid rgba(23,77,70,.2); font-size: .85rem; text-align: center; }
+@media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; gap: 10px; } }
+a.pastille { text-decoration: none; }
+a.pastille:hover { background: #9b0047; color: #fff; }
+td a { color: #9b0047; }
+/* FAQ */
+.faq { background: #fff; border-radius: 10px; padding: 16px 20px; margin-bottom: 10px; box-shadow: 0 4px 15px rgba(0,0,0,.04); }
+.faq summary { cursor: pointer; font-weight: 600; color: #174d46; }
+.faq p { margin-top: 10px; }
