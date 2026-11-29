@@ -60,6 +60,24 @@
         document.body.appendChild(b);
         b.querySelector('button').addEventListener('click', function () { b.remove(); });
     }
+
+    /* Suivi des actions clés (uniquement si Analytics a été accepté) */
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest('a[href]');
+        if (!a || !window.__gaCharge || typeof window.gtag !== 'function') return;
+        var href = a.getAttribute('href') || '';
+        var nom = null;
+        if (href.indexOf('calendar.google.com') !== -1) nom = 'reservation_decouverte';
+        else if (href.indexOf('mailto:') === 0) nom = 'contact_email';
+        else if (href.indexOf('tel:') === 0) nom = 'contact_telephone';
+        if (!nom) return;
+        gtag('event', nom, {
+            texte_lien: (a.textContent || '').trim().slice(0, 80),
+            page: location.pathname,
+            transport_type: 'beacon'
+        });
+    });
+
     if (!GA_ID) return;
     var choix = lire();
     if (choix === 'accepte') chargerGA();
