@@ -46,7 +46,8 @@
             <div class="logo">
                 <a href="index.html" aria-label="Accueil Aligner Conseil"><img src="assets/img/logo-aligner-conseil.svg" alt="Aligner Conseil by Adeline C." width="1422" height="580"></a>
             </div>
-            <div class="nav-links">
+            <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+            <div class="nav-links" id="menu-principal">
                 <a href="index.html#apropos">À propos</a>
                 <a href="index.html#acompagnements">Accompagnements</a>
                 <a href="index.html#individuel">Individuel</a>
@@ -250,6 +251,19 @@
     document.querySelectorAll('.hero-title span').forEach((span, index) => {
         span.style.setProperty('--span-index', index);
     });
+    (function () {
+        var btn = document.querySelector('.menu-toggle');
+        var nav = document.querySelector('nav');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+            var open = nav.classList.toggle('menu-ouvert');
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            btn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+        });
+        document.querySelectorAll('.nav-links a').forEach(function (a) {
+            a.addEventListener('click', function () { nav.classList.remove('menu-ouvert'); btn.setAttribute('aria-expanded', 'false'); });
+        });
+    })();
 </script>
 </body>
 </html>
