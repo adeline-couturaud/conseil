@@ -636,3 +636,17 @@ td a { color: #9b0047; }
 .faq { background: #fff; border-radius: 10px; padding: 16px 20px; margin-bottom: 10px; box-shadow: 0 4px 15px rgba(0,0,0,.04); }
 .faq summary { cursor: pointer; font-weight: 600; color: #174d46; }
 .faq p { margin-top: 10px; }
+/* Pages légales */
+.page-legale h1 { font-size: 2rem; color: #174d46; margin-bottom: 20px; }
+.page-legale h2 { font-size: 1.3rem; margin-top: 30px; }
+.page-legale p { margin-bottom: 12px; }
+.liste-simple { list-style: none; padding-left: 0 !important; margin-bottom: 12px; }
+.liste-simple li { display: block !important; padding: 4px 0 !important; }
+.footer-bas a { color: #174d46; }
+/* Bandeau cookies */
+#bandeau-cookies { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 100; max-width: 760px; margin: 0 auto;
+  background: #fff; border-radius: 14px; box-shadow: 0 12px 40px rgba(0,0,0,.18); padding: 18px 20px;
+  display: flex; gap: 16px; align-items: center; flex-wrap: wrap; border-top: 4px solid #9b0047; }
+#bandeau-cookies p { flex: 1 1 320px; margin: 0; font-size: .95rem; }
+#bandeau-cookies .bandeau-boutons { display: flex; gap: 10px; }
+#bandeau-cookies .btn { padding: 10px 20px; }
