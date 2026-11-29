@@ -1,6 +1,6 @@
 /* Bandeau cookies Aligner Conseil : Google Analytics chargé uniquement après accord. */
 (function () {
-    var GA_ID = ''; // Identifiant de mesure GA4 (G-XXXXXXXXXX). Vide = aucun suivi, aucun bandeau.
+    var GA_ID = 'G-4BNXKRW0EB'; // Identifiant de mesure GA4 (G-XXXXXXXXXX). Vide = aucun suivi, aucun bandeau.
     var CLE = 'ac-consentement';
     var DUREE = 395 * 24 * 3600 * 1000; // 13 mois
 
