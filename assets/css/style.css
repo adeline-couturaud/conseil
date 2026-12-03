@@ -650,3 +650,7 @@ td a { color: #9b0047; }
 #bandeau-cookies p { flex: 1 1 320px; margin: 0; font-size: .95rem; }
 #bandeau-cookies .bandeau-boutons { display: flex; gap: 10px; }
 #bandeau-cookies .btn { padding: 10px 20px; }
+
+/* Liens discrets dans les sous-titres du hero */
+.hero h3 a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(155,0,71,.4)}
+.hero h3 a:hover{text-decoration-color:currentColor}
