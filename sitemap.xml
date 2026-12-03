@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://alignerconseil.fr/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://alignerconseil.fr/formation.html</loc>
@@ -11,6 +11,14 @@
   <url>
     <loc>https://alignerconseil.fr/colorimetrie.html</loc>
     <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://alignerconseil.fr/conseil-en-image-blois.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://alignerconseil.fr/accompagnement-a-distance.html</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <!-- Ajouter ici une balise <url> par nouvelle page (Tours, Blois, colorimétrie, entreprises, Carnet Aligné...) -->
 </urlset>
