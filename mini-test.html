@@ -184,7 +184,7 @@ $('mf').addEventListener('submit',async e=>{
     $('send').disabled=true;$('send').textContent='Un instant…';
     let ok=false;
     try{
-      const r=await fetch(SIO_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prenom:p,email:m,consentement:true,style:S[result()].name,site:$('site').value})});
+      const r=await fetch(SIO_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prenom:p,email:m,consentement:true,style:S[result()].name,style_cle:result(),site:$('site').value})});
       const j=await r.json().catch(()=>({}));
       ok=r.ok&&j.ok;
     }catch(err){}
