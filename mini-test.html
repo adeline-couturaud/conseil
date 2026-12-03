@@ -87,14 +87,16 @@ footer a{color:var(--vert)}
 <section class="screen" id="s-mail">
   <div class="card">
     <p class="kicker">Ton mot est prêt ✨</p>
-    <h2>Où est-ce que je te l'envoie ?</h2>
+    <h2>Pour le découvrir, présente-toi !</h2>
+    <p>Laisse ton prénom et ton e-mail : ton mot s'affiche tout de suite, et tu recevras aussi mes conseils image et style.</p>
     <div class="preview" id="pv" hidden>Version d'aperçu : l'adresse n'est pas encore enregistrée, le résultat s'affiche directement.</div>
     <form id="mf" novalidate>
       <label class="f" for="prenom">Ton prénom</label>
       <input type="text" id="prenom" name="prenom" autocomplete="given-name" required>
       <label class="f" for="email">Ton adresse e-mail</label>
       <input type="email" id="email" name="email" autocomplete="email" required>
-      <label class="check"><input type="checkbox" id="ok" required><span>J'accepte de recevoir mon résultat et la newsletter d'Aligner Conseil (conseils image et style, offres). Désinscription possible à tout moment.</span></label>
+      <label class="check"><input type="checkbox" id="ok" required><span>J'accepte de recevoir la newsletter d'Aligner Conseil (conseils image et style, offres). Désinscription possible à tout moment. <a href="confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></span></label>
+      <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Site web <input type="text" id="site" name="site" tabindex="-1" autocomplete="off"></label></div>
       <button class="btn" type="submit" id="send">Découvrir mon mot</button>
       <p class="err" id="merr" role="alert"></p>
     </form>
@@ -130,13 +132,13 @@ footer a{color:var(--vert)}
 {
 // Formulaire Systeme.io : à renseigner une fois le connecteur rétabli.
 // Tant que SIO_URL est vide, la page fonctionne en mode aperçu (aucune donnée envoyée).
-const SIO_URL='';
+const SIO_URL='https://mzkuyhylnalkpismzmef.supabase.co/functions/v1/mini-test-inscription';
 const M={"order": ["T", "C", "R", "B", "G", "N", "S", "K", "A"], "styles": {"T": {"name": "Traditionnel chic", "mot": "Fiable", "mots": "Fiable, posée, fidèle à ses valeurs", "desc": "Tu aimes les valeurs sûres et les pièces qui traversent le temps. Ton élégance est discrète, soignée, jamais tapageuse."}, "C": {"name": "Classique épuré", "mot": "Assurée", "mots": "Assurée, structurée, nette", "desc": "Tu aimes les lignes nettes, les coupes bien construites et les tenues qui inspirent confiance. Moins mais mieux : chaque pièce compte."}, "R": {"name": "Romantique", "mot": "Douce", "mots": "Douce, lumineuse, délicate", "desc": "Tu aimes la douceur, le mouvement et les détails délicats. Tes vêtements t'apportent de la légèreté au quotidien."}, "B": {"name": "Bohème", "mot": "Libre", "mots": "Libre, rêveuse, poétique", "desc": "Tu aimes les vêtements qui respirent la liberté et le voyage. Les matières naturelles, les détails faits main et les superpositions te ressemblent."}, "G": {"name": "Glamour sophistiqué", "mot": "Magnétique", "mots": "Magnétique, raffinée, féminine", "desc": "Tu aimes avoir de la présence et soigner l'effet de tes tenues. Les lignes près du corps, les matières qui brillent et les détails forts te ressemblent."}, "N": {"name": "Naturel", "mot": "Simple", "mots": "Simple, vraie, à l'aise", "desc": "Tu privilégies le confort et les matières naturelles. Ton allure est détendue, authentique, sans effort apparent."}, "S": {"name": "Sport chic", "mot": "Dynamique", "mots": "Dynamique, énergique, moderne", "desc": "Tu aimes bouger sans contrainte tout en restant soignée. Tu mélanges volontiers pièces sportives et pièces habillées."}, "K": {"name": "Rock", "mot": "Affirmée", "mots": "Affirmée, indépendante, audacieuse", "desc": "Tu aimes les tenues qui ont du caractère. Le cuir, le noir et les détails métalliques affirment ta personnalité."}, "A": {"name": "Artistique", "mot": "Inventive", "mots": "Inventive, unique, créative", "desc": "Tu aimes exprimer ta personnalité et sortir des codes. Tu oses les mélanges, les couleurs franches et les pièces atypiques."}}, "swatches": {"T": ["#1f2a4d", "#6d1a2a", "#2f4a3a", "#b08a5a"], "C": ["#111111", "#ffffff", "#7a7d80", "#24324f"], "R": ["#e8c4c4", "#f4efe6", "#c9b8dc", "#f2c9a8"], "B": ["#b5603d", "#c98f2e", "#efe4cf", "#8fa384"], "G": ["#0d0d0d", "#b3122e", "#c9a24a", "#5a1a3a"], "N": ["#d8c7a8", "#6f6a3e", "#f1ebe0", "#5b7ea6"], "S": ["#ffffff", "#a9a9ad", "#24324f", "#f26b1d"], "K": ["#111111", "#3a3a3d", "#ffffff", "#b8bcc2"], "A": ["#d1127a", "#f2c230", "#1aa7a1", "#f07a1a"]}, "questions": [{"q": "Dans le miroir, j'aimerais voir une femme...", "o": [["K", "affirmée et indépendante"], ["G", "magnétique et raffinée"], ["C", "nette et assurée"], ["T", "posée et fiable"], ["N", "simple et vraie"], ["A", "inventive et unique"], ["R", "douce et lumineuse"], ["B", "libre et rêveuse"], ["S", "dynamique et pleine d'énergie"]], "palette": false}, {"q": "Mes vêtements sont avant tout un moyen...", "o": [["S", "de bouger sans contrainte en restant soignée"], ["N", "d'être bien, tout simplement"], ["G", "de me sentir belle et remarquée"], ["A", "d'exprimer ma personnalité"], ["R", "d'apporter de la douceur à mon quotidien"], ["B", "de me sentir libre"], ["T", "de rester fidèle à ce qui me ressemble"], ["K", "d'affirmer mon caractère"], ["C", "d'être efficace dans tous les contextes"]], "palette": false}, {"q": "La palette vers laquelle je vais spontanément", "palette": true, "o": [["A", "Fuchsia, jaune, turquoise, orange"], ["T", "Marine, bordeaux, vert anglais, camel"], ["R", "Rose poudré, ivoire, lavande, pêche"], ["B", "Terracotta, ocre, crème, vert sauge"], ["K", "Noir, anthracite, blanc, argent"], ["G", "Noir, rouge, or, prune"], ["S", "Blanc, gris chiné, marine, une touche vive"], ["N", "Sable, kaki, écru, bleu jean"], ["C", "Noir, blanc, gris, marine"]]}, {"q": "Si je ne gardais qu'une seule pièce", "o": [["R", "une jupe plissée fluide"], ["N", "un jean confortable"], ["T", "un trench intemporel"], ["A", "une veste originale chinée"], ["G", "une robe fourreau"], ["B", "une robe longue brodée"], ["C", "une veste de tailleur parfaitement coupée"], ["S", "un jogging en maille chic"], ["K", "un perfecto en cuir"]], "palette": false}, {"q": "Le compliment qui me toucherait le plus", "o": [["S", "« Tu as toujours la pêche »"], ["C", "« Tu inspires confiance »"], ["B", "« Tu as quelque chose de poétique »"], ["N", "« Tu as l'air si naturelle »"], ["A", "« Tu as un style unique »"], ["K", "« Tu as du caractère »"], ["R", "« Tu es lumineuse »"], ["T", "« Tu es toujours impeccable »"], ["G", "« Tu as une vraie présence »"]], "palette": false}, {"q": "Pour moi, un vêtement, c'est...", "o": [["C", "un outil"], ["R", "une seconde peau"], ["T", "une tradition, un savoir-vivre"], ["A", "un terrain de jeu"], ["N", "un confort"], ["G", "un atout"], ["K", "une attitude"], ["B", "une liberté"], ["S", "un mouvement"]], "palette": false}]};
 const S=M.styles,Q=M.questions,N=Q.length;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sw=k=>'<span class="sw" aria-hidden="true">'+M.swatches[k].map(c=>'<i style="background:'+c+'"></i>').join('')+'</span>';
-let cur=0,ans=[];
+let cur=0,ans=[],fails=0;
 const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)};
 const render=()=>{
   const q=Q[cur];
@@ -179,12 +181,19 @@ $('mf').addEventListener('submit',async e=>{
   if(!$('ok').checked){$('merr').textContent='Coche la case pour recevoir ton résultat.';return}
   $('merr').textContent='';
   if(SIO_URL){
-    $('send').disabled=true;
+    $('send').disabled=true;$('send').textContent='Un instant…';
+    let ok=false;
     try{
-      const fd=new FormData();fd.append('first_name',p);fd.append('email',m);fd.append('style',S[result()].name);
-      await fetch(SIO_URL,{method:'POST',body:fd,mode:'no-cors'});
+      const r=await fetch(SIO_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prenom:p,email:m,consentement:true,style:S[result()].name,site:$('site').value})});
+      const j=await r.json().catch(()=>({}));
+      ok=r.ok&&j.ok;
     }catch(err){}
-    $('send').disabled=false;
+    $('send').disabled=false;$('send').textContent='Découvrir mon mot';
+    if(!ok){
+      fails=(fails||0)+1;
+      if(fails<2){$('merr').textContent='Petit souci technique, réessaie dans un instant.';return}
+    }
+    if(ok&&typeof gtag==='function'){try{gtag('event','inscription_mini_test')}catch(e){}}
   }
   showRes(p);
 });
