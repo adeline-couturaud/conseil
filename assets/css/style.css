@@ -659,3 +659,15 @@ td a { color: #9b0047; }
 .lien-question { margin: 0.7em 0 0; font-size: 0.92em; }
 .lien-question a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .lien-question a:hover { opacity: 0.8; }
+
+/* Carte cadeau */
+.nav-links a.nav-cadeau { background: #fc942d; color: #fff !important; border-radius: 999px; padding: 6px 14px; font-weight: 600; }
+.nav-links a.nav-cadeau:hover, .nav-links a.nav-cadeau.active { background: #9b0047; }
+.bandeau-cadeau { background: #fdf1e4; border-top: 3px solid #fc942d; border-bottom: 3px solid #fc942d; padding: 32px 20px; }
+.bandeau-cadeau img { width: 420px; max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,0.12); display: block; }
+.bandeau-cadeau-texte { flex: 1 1 380px; }
+.bandeau-cadeau-texte p { margin: 0 0 12px; }
+.bandeau-cadeau .manuscrit { margin-bottom: 4px; }
+.btn.btn-cadeau { background: #fc942d; color: #fff; }
+.btn.btn-cadeau:hover { background: #9b0047; color: #fff; }
+.nav-links a.nav-cadeau::after { display: none; }
