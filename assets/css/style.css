@@ -652,8 +652,8 @@ td a { color: #9b0047; }
 #bandeau-cookies .btn { padding: 10px 20px; }
 
 /* Liens discrets dans les sous-titres du hero */
-.hero h3 a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(155,0,71,.4)}
-.hero h3 a:hover{text-decoration-color:currentColor}
+.hero h3 a,.hero .hero-zones a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(155,0,71,.4)}
+.hero h3 a:hover,.hero .hero-zones a:hover{text-decoration-color:currentColor}
 
 /* Lien discret sous les boutons de réservation */
 .lien-question { margin: 0.7em 0 0; font-size: 0.92em; }
@@ -661,13 +661,23 @@ td a { color: #9b0047; }
 .lien-question a:hover { opacity: 0.8; }
 
 /* Carte cadeau */
-.nav-links a.nav-cadeau { background: #fc942d; color: #fff !important; border-radius: 999px; padding: 6px 14px; font-weight: 600; }
-.nav-links a.nav-cadeau:hover, .nav-links a.nav-cadeau.active { background: #9b0047; }
+.nav-links a.nav-cadeau { background: #fc942d; color: #10362f !important; border-radius: 999px; padding: 6px 14px; font-weight: 600; }
+.nav-links a.nav-cadeau:hover, .nav-links a.nav-cadeau.active { background: #9b0047; color: #fff !important; }
 .bandeau-cadeau { background: #fdf1e4; border-top: 3px solid #fc942d; border-bottom: 3px solid #fc942d; padding: 32px 20px; }
 .bandeau-cadeau img { width: 420px; max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,0.12); display: block; }
 .bandeau-cadeau-texte { flex: 1 1 380px; }
 .bandeau-cadeau-texte p { margin: 0 0 12px; }
 .bandeau-cadeau .manuscrit { margin-bottom: 4px; }
-.btn.btn-cadeau { background: #fc942d; color: #fff; }
+.btn.btn-cadeau { background: #fc942d; color: #10362f; }
 .btn.btn-cadeau:hover { background: #9b0047; color: #fff; }
 .nav-links a.nav-cadeau::after { display: none; }
+
+/* Sous-titre géographique du hero (ancien h3) */
+.hero .hero-zones { font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 1.2rem; color: #9b0047; margin: 25px 0 15px 0; text-align: left; }
+
+/* Zones tactiles du pied de page (accessibilité mobile) */
+.footer-grid p a { display: inline-block; padding: 5px 0; min-height: 24px; }
+.reseaux a { display: inline-block; min-width: 32px; min-height: 32px; text-align: center; }
+
+/* Réserve la place des icônes pendant le chargement différé de Font Awesome */
+i.fas, i.fab { display: inline-block; min-width: 1em; }

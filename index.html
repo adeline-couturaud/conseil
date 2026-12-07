@@ -84,8 +84,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/style.css?v=4">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
 <body>
 <div class="global-container">
@@ -117,7 +118,7 @@
                         <span>Conseillère en image</span>
                         <span>à Tours et Blois</span>
                     </h1>
-                    <h3>Indre-et-Loire &bull; <a href="conseil-en-image-blois.html">Loir-et-Cher</a> &bull; <a href="accompagnement-a-distance.html">Distanciel partout en France</a></h3>
+                    <p class="hero-zones">Indre-et-Loire &bull; <a href="conseil-en-image-blois.html">Loir-et-Cher</a> &bull; <a href="accompagnement-a-distance.html">Distanciel partout en France</a></p>
                     <p>
                         Et si votre image révélait enfin qui vous êtes ? Colorimétrie, morphologie, style, posture et communication :
                         je vous aide à aligner ce que vous êtes, ce que vous montrez et ce que vous transmettez.
@@ -138,14 +139,14 @@
                     <p class="lien-question"><a href="mailto:contact@alignerconseil.fr?subject=Question%20sur%20une%20prestation">Une question sur une prestation ? Écrivez-moi</a></p>
                 </div>
                 <div>
-                    <img src="assets/img/adeline-couturaud-atelier-couleurs.webp" alt="Adeline Couturaud, conseillère en image à Tours et Blois, avec ses nuanciers de colorimétrie" width="1000" height="1333">
+                    <img src="assets/img/adeline-couturaud-atelier-couleurs-750.webp" srcset="assets/img/adeline-couturaud-atelier-couleurs-750.webp 750w, assets/img/adeline-couturaud-atelier-couleurs.webp 1000w" sizes="(max-width: 768px) 92vw, 480px" alt="Adeline Couturaud, conseillère en image à Tours et Blois, avec ses nuanciers de colorimétrie" width="1000" height="1333">
                 </div>
             </div>
         </section>
 
         <section class="bandeau-cadeau">
             <div class="bandeau-inner">
-                <a href="carte-cadeau.html"><img src="assets/img/carte-cadeau-aligner-conseil.webp" alt="Carte cadeau Aligner Conseil" width="923" height="424" loading="lazy"></a>
+                <a href="carte-cadeau.html"><img src="assets/img/carte-cadeau-aligner-conseil-650.webp" srcset="assets/img/carte-cadeau-aligner-conseil-650.webp 650w, assets/img/carte-cadeau-aligner-conseil.webp 923w" sizes="(max-width: 768px) 92vw, 420px" alt="Carte cadeau Aligner Conseil" width="923" height="424" loading="lazy"></a>
                 <div class="bandeau-cadeau-texte">
                     <p class="manuscrit">Un cadeau qui a du sens</p>
                     <p><strong>Offrez une carte cadeau Aligner Conseil.</strong> Montant au choix dès 30 €, valable 12 mois sur toutes les prestations. Envoyée par e-mail sous 48 h, ou postée dans une jolie enveloppe, envoi offert.</p>
@@ -202,15 +203,14 @@
         <section class="soft recognition-section">
             <div class="container">
                 <h2>VOUS RECONNAISSEZ-VOUS ?</h2>
-                <ul class="recognition-list"> <!-- Ajoutez une classe pour cibler cette liste -->
-                    <strong>Prise de place :</strong> Difficulté à vous affirmer dans certaines situations personnelles ou professionnelles.<br>
-                    <strong>Confiance à l'oral :</strong> Manque d’aisance lors d’un entretien, d’une réunion ou d’une prise de parole.<br>
-                    <strong>Posture hésitante :</strong> Une posture qui ne reflète pas encore votre plein potentiel.<br>
-                    <strong>Image & rôle :</strong> Une image qui n’est plus totalement cohérente avec votre évolution, votre poste ou vos responsabilités.<br>
-                    <strong>Crédibilité :</strong> Impression de ne pas transmettre toute votre valeur.<br>
-                    <strong>Communication :</strong> Difficulté à faire passer un message clair, professionnel et impactant.<br/>
-                    <strong>Relation client ou management :</strong> Besoin de renforcer la posture, l’écoute, la communication ou la gestion des situations sensibles.<br>
-
+                <ul class="recognition-list">
+                    <li><span><strong>Prise de place :</strong> Difficulté à vous affirmer dans certaines situations personnelles ou professionnelles.</span></li>
+                    <li><span><strong>Confiance à l'oral :</strong> Manque d’aisance lors d’un entretien, d’une réunion ou d’une prise de parole.</span></li>
+                    <li><span><strong>Posture hésitante :</strong> Une posture qui ne reflète pas encore votre plein potentiel.</span></li>
+                    <li><span><strong>Image & rôle :</strong> Une image qui n’est plus totalement cohérente avec votre évolution, votre poste ou vos responsabilités.</span></li>
+                    <li><span><strong>Crédibilité :</strong> Impression de ne pas transmettre toute votre valeur.</span></li>
+                    <li><span><strong>Communication :</strong> Difficulté à faire passer un message clair, professionnel et impactant.</span></li>
+                    <li><span><strong>Relation client ou management :</strong> Besoin de renforcer la posture, l’écoute, la communication ou la gestion des situations sensibles.</span></li>
                 </ul>
                 <p class="subtitle">Votre présence transmet déjà un message. L’objectif est qu’elle transmette le bon.</p>
             </div>
@@ -301,8 +301,8 @@
                     Ces accompagnements personnalisés vous permettront de renforcer votre présence, votre confiance et votre impact relationnel.<br>
                     <br/>
                 <div class="grid-2 duo-photos">
-                    <img src="assets/img/seance-colorimetrie-drapes.webp" alt="Séance de colorimétrie avec les drapés de couleur" width="1000" height="1319" loading="lazy">
-                    <img src="assets/img/colorimetrie-drapes-cliente.webp" alt="Test des couleurs avec les drapés pendant un diagnostic d'image" width="1000" height="1319" loading="lazy">
+                    <img src="assets/img/seance-colorimetrie-drapes-600.webp" srcset="assets/img/seance-colorimetrie-drapes-600.webp 600w, assets/img/seance-colorimetrie-drapes.webp 1000w" sizes="(max-width: 768px) 92vw, 480px" alt="Séance de colorimétrie avec les drapés de couleur" width="1000" height="1319" loading="lazy">
+                    <img src="assets/img/colorimetrie-drapes-cliente-600.webp" srcset="assets/img/colorimetrie-drapes-cliente-600.webp 600w, assets/img/colorimetrie-drapes-cliente.webp 1000w" sizes="(max-width: 768px) 92vw, 480px" alt="Test des couleurs avec les drapés pendant un diagnostic d'image" width="1000" height="1319" loading="lazy">
                 </div>
                 <p><strong>Votre objectif se situe dans une démarche personnelle ?</strong><br>
                 Je vous conseille Présence Juste, Image Alignée ou les prestations à la carte.</p><br/>
@@ -473,8 +473,8 @@
                             <li><i class="fas fa-user-tie"></i> posture & présence</li>
                             <li><i class="fas fa-comments"></i> échanges & conseils personnalisés</li>
                             <li><i class="fas fa-fire"></i> ambiance chaleureuse et élégante</li>
-                            <li><i class="fas fa-gift"></i> <a href="carte-cadeau.html">carte cadeau disponible</a></li><br/>
-                        </ul>
+                            <li><i class="fas fa-gift"></i> <a href="carte-cadeau.html">carte cadeau disponible</a></li>
+                        </ul><br/>
                         <p><i class="fas fa-users"></i> Groupe de 2 à 5 personnes</p>
                     </div>
                 </div>
