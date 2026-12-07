@@ -682,3 +682,9 @@ td a { color: #9b0047; }
 
 /* Réserve la place des icônes pendant le chargement différé de Font Awesome */
 i.fas, i.fab { display: inline-block; min-width: 1em; }
+
+/* Galerie photos de séance (page morphologie) */
+.photos-seance { margin: 30px 0 10px; }
+.photos-seance figure { margin: 0; }
+.photos-seance img { width: 100%; height: auto; border-radius: 10px; display: block; box-shadow: 0 6px 18px rgba(0,0,0,0.10); }
+.photos-seance figcaption { font-family: 'Caveat', cursive; font-size: 1.35rem; color: #9b0047; text-align: center; margin-top: 8px; }
