@@ -673,6 +673,7 @@ td a { color: #9b0047; }
 .nav-links a.nav-cadeau::after { display: none; }
 
 /* Sous-titre géographique du hero (ancien h3) */
+.hero .hero-zones *, .hero .hero-zones a { font-family: inherit; font-size: inherit; font-weight: inherit; }
 .hero .hero-zones { font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 1.2rem; color: #9b0047; margin: 25px 0 15px 0; text-align: left; }
 
 /* Zones tactiles du pied de page (accessibilité mobile) */
