@@ -596,9 +596,9 @@ h1 *, h2 *, h3 *, .manuscrit *, .subtitle * { font-family: inherit; }
     .photo-apropos { float: none; display: block; width: 100%; max-width: 100%; margin: 0 0 20px; }
 }
 .hero-inner img { height: auto; max-height: 640px; object-fit: cover; }
-/* Menu mobile */
+/* Menu mobile (burger jusqu'à 1280 px : au-delà, les 9 onglets tiennent sur une ligne) */
 .menu-toggle { display: none; }
-@media (max-width: 768px) {
+@media (max-width: 1280px) {
     nav { position: relative; flex-direction: row !important; justify-content: space-between !important; align-items: center; }
     .menu-toggle {
         display: flex; flex-direction: column; justify-content: center; gap: 5px;
@@ -709,3 +709,11 @@ i.fas, i.fab { display: inline-block; min-width: 1em; }
 @media (max-width: 768px) {
     .contact-grille, .champs-2 { grid-template-columns: 1fr; }
 }
+
+/* Corrections du 11/12 */
+.nav-links { gap: 24px; }
+.nav-links a { white-space: nowrap; }
+/* Espace entre les boutons quand ils passent à la ligne */
+.btn { margin-top: 6px; margin-bottom: 6px; }
+/* Titres animés : évite que la première lettre soit rognée à gauche */
+.hero-title { padding-left: .12em; margin-left: -.12em; }
