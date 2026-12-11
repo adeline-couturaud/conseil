@@ -717,3 +717,5 @@ i.fas, i.fab { display: inline-block; min-width: 1em; }
 .btn { margin-top: 6px; margin-bottom: 6px; }
 /* Titres animés : évite que la première lettre soit rognée à gauche */
 .hero-title { padding-left: .12em; margin-left: -.12em; }
+
+.card a { color: #9b0047; }
