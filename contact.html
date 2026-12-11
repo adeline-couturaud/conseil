@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Aligner Conseil, conseil en image et formation à Tours et Blois</title>
+    <meta name="description" content="Contactez Adeline Couturaud, Aligner Conseil : conseil en image, colorimétrie, posture et formation à Tours, Blois et à distance. Réponse sous 72 h, échange découverte offert.">
+    <link rel="canonical" href="https://alignerconseil.fr/contact.html">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <link rel="stylesheet" href="assets/css/style.css?v=8">
+</head>
+<body>
+<div class="global-container">
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="/" aria-label="Accueil Aligner Conseil"><img src="assets/img/logo-aligner-conseil.svg" alt="Aligner Conseil by Adeline C." width="1422" height="580"></a>
+            </div>
+            <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+            <div class="nav-links" id="menu-principal">
+                <a href="/#apropos">À propos</a>
+                <a href="/#acompagnements">Accompagnements</a>
+                <a href="/#individuel">Individuel</a>
+                <a href="/#collectif">Collectif</a>
+                <a href="colorimetrie.html">Colorimétrie</a>
+                <a href="formation.html">Formation pro</a>
+                <a href="carte-cadeau.html" class="nav-cadeau"><i class="fas fa-gift"></i> Carte cadeau</a>
+                <a href="contact.html" class="active">Contact</a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="soft">
+            <div class="container">
+                <h1>Contact</h1>
+                <p class="subtitle">Parlons de votre image, de votre posture ou de votre projet de formation.</p>
+                <p>Une question sur une prestation, un besoin de formation pour votre équipe, une envie d’atelier ? Écrivez-moi : je vous réponds personnellement <strong>sous 72 heures</strong>.</p>
+            </div>
+        </section>
+
+        <section>
+            <div class="container contact-grille">
+                <div class="contact-formulaire">
+                    <h2>Écrivez-moi</h2>
+                    <form id="form-contact" novalidate>
+                        <div class="champs-2">
+                            <div>
+                                <label for="c-prenom">Prénom <span aria-hidden="true">*</span></label>
+                                <input type="text" id="c-prenom" name="prenom" autocomplete="given-name" required maxlength="50">
+                            </div>
+                            <div>
+                                <label for="c-nom">Nom</label>
+                                <input type="text" id="c-nom" name="nom" autocomplete="family-name" maxlength="50">
+                            </div>
+                        </div>
+                        <div class="champs-2">
+                            <div>
+                                <label for="c-email">E-mail <span aria-hidden="true">*</span></label>
+                                <input type="email" id="c-email" name="email" autocomplete="email" required maxlength="200">
+                            </div>
+                            <div>
+                                <label for="c-tel">Téléphone</label>
+                                <input type="tel" id="c-tel" name="telephone" autocomplete="tel" maxlength="25">
+                            </div>
+                        </div>
+                        <div class="champs-2">
+                            <div>
+                                <label for="c-profil">Vous êtes</label>
+                                <select id="c-profil" name="profil">
+                                    <option value="particulier">Un particulier</option>
+                                    <option value="entreprise">Une entreprise</option>
+                                    <option value="organisme-formation">Un organisme de formation</option>
+                                    <option value="collectivite">Une collectivité, une école, une association</option>
+                                    <option value="autre">Autre</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="c-sujet">Votre demande concerne</label>
+                                <select id="c-sujet" name="sujet">
+                                    <option value="prestation">Une question sur une prestation</option>
+                                    <option value="conseil-image">Conseil en image, colorimétrie, morphologie</option>
+                                    <option value="formation">Un besoin de formation</option>
+                                    <option value="cv">Recevoir mon CV formatrice</option>
+                                    <option value="atelier">Un atelier collectif</option>
+                                    <option value="carte-cadeau">Une carte cadeau</option>
+                                    <option value="carnet">Mon Carnet Aligné</option>
+                                    <option value="autre">Autre chose</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="bloc-structure" hidden>
+                            <label for="c-structure">Votre structure</label>
+                            <input type="text" id="c-structure" name="structure" autocomplete="organization" maxlength="100">
+                        </div>
+                        <label for="c-message">Votre message <span aria-hidden="true">*</span></label>
+                        <textarea id="c-message" name="message" rows="6" required maxlength="5000" placeholder="Dites-m’en un peu plus sur votre situation et vos envies."></textarea>
+                        <div class="champ-piege" aria-hidden="true">
+                            <label for="c-site">Ne pas remplir</label>
+                            <input type="text" id="c-site" name="site" tabindex="-1" autocomplete="off">
+                        </div>
+                        <label class="case">
+                            <input type="checkbox" id="c-consentement" name="consentement" required>
+                            <span>J’accepte que mes informations soient utilisées pour répondre à ma demande. Elles ne sont jamais vendues ni transmises. <a href="confidentialite.html">Politique de confidentialité</a> <span aria-hidden="true">*</span></span>
+                        </label>
+                        <p class="form-erreur" id="c-erreur" role="alert" hidden></p>
+                        <button type="submit" class="btn" id="c-envoyer">Envoyer mon message</button>
+                        <p class="form-note">* Champs obligatoires</p>
+                    </form>
+                    <div class="form-merci" id="c-merci" hidden tabindex="-1">
+                        <p class="manuscrit">Merci !</p>
+                        <p>Votre message est bien parti. Je vous réponds personnellement <strong>sous 72 heures</strong>. Un e-mail de confirmation vient de vous être envoyé (pensez à regarder dans vos spams).</p>
+                    </div>
+                </div>
+
+                <aside class="contact-infos">
+                    <div class="card">
+                        <h3><i class="fas fa-calendar-check"></i> Échange découverte offert</h3>
+                        <p>30 minutes par téléphone ou en visio pour parler de votre situation, sans engagement.</p>
+                        <p><a class="btn" href="https://0b9e-contact.systeme.io/echange-decouverte" target="_blank" rel="noopener noreferrer">Réserver un créneau</a></p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fas fa-envelope"></i> Directement</h3>
+                        <p>E-mail : <a href="mailto:contact@alignerconseil.fr">contact@alignerconseil.fr</a><br>Téléphone : <a href="tel:+33685239918">06 85 23 99 18</a></p>
+                        <p>Tours, Blois, Indre-et-Loire et Loir-et-Cher, et à distance partout en France.</p>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <p class="footer-titre">Aligner Conseil</p>
+                <p>Révéler l’humain, renforcer l’impact.<br>Conseil en image, posture, communication et formation.</p>
+                <p>Tours · Blois · Centre-Val de Loire · Distanciel</p>
+            </div>
+            <div>
+                <p class="footer-titre">Pages</p>
+                <p><a href="/">Conseil en image</a><br><a href="colorimetrie.html">Colorimétrie à Tours et Blois</a><br><a href="morphologie.html">Morphologie silhouette</a><br><a href="formation.html">Formation professionnelle</a><br><a href="conseil-en-image-blois.html">Conseil en image à Blois</a><br><a href="accompagnement-a-distance.html">Conseil en image à distance</a><br><a href="mon-carnet-aligne.html">Mon Carnet Aligné</a></p>
+            </div>
+            <div>
+                <p class="footer-titre">Contact</p>
+                <p><a href="contact.html">Formulaire de contact</a><br><a href="mailto:contact@alignerconseil.fr">contact@alignerconseil.fr</a><br><a href="tel:+33685239918">06 85 23 99 18</a></p>
+                <p class="reseaux">
+                    <a href="https://www.instagram.com/adeline.revele.ton.image/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://fr.linkedin.com/in/adelinecouturaud" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.youtube.com/@alignerconseil" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.facebook.com/profile.php?id=61591302970424" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                </p>
+            </div>
+        </div>
+        <p class="footer-bas">© Aligner Conseil, Adeline Couturaud EI · <a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="#" data-gerer-cookies>Gérer les cookies</a></p>
+    </footer>
+</div>
+<script>
+    document.querySelectorAll('.hero-title span').forEach((span, index) => {
+        span.style.setProperty('--span-index', index);
+    });
+    (function () {
+        var btn = document.querySelector('.menu-toggle');
+        var nav = document.querySelector('nav');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+            var open = nav.classList.toggle('menu-ouvert');
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            btn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+        });
+        document.querySelectorAll('.nav-links a').forEach(function (a) {
+            a.addEventListener('click', function () { nav.classList.remove('menu-ouvert'); btn.setAttribute('aria-expanded', 'false'); });
+        });
+    })();
+</script>
+<script>
+(function () {
+    var URL_FONCTION = 'https://mzkuyhylnalkpismzmef.supabase.co/functions/v1/contact-message';
+    var form = document.getElementById('form-contact');
+    var debut = Date.now();
+    var params = new URLSearchParams(location.search);
+    var sujet = params.get('sujet'), profil = params.get('profil');
+    var selSujet = document.getElementById('c-sujet'), selProfil = document.getElementById('c-profil');
+    if (sujet && selSujet.querySelector('option[value="' + sujet + '"]')) selSujet.value = sujet;
+    if (profil && selProfil.querySelector('option[value="' + profil + '"]')) selProfil.value = profil;
+    if (!profil && (sujet === 'formation' || sujet === 'cv')) selProfil.value = 'entreprise';
+    var blocStructure = document.getElementById('bloc-structure');
+    function majStructure() { blocStructure.hidden = selProfil.value === 'particulier'; }
+    selProfil.addEventListener('change', majStructure); majStructure();
+
+    var erreur = document.getElementById('c-erreur');
+    var bouton = document.getElementById('c-envoyer');
+    function afficherErreur(t) { erreur.textContent = t; erreur.hidden = false; }
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        erreur.hidden = true;
+        var v = function (id) { return document.getElementById(id).value.trim(); };
+        if (!v('c-prenom')) return afficherErreur('Merci d’indiquer votre prénom.');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('c-email'))) return afficherErreur('Merci de vérifier votre adresse e-mail.');
+        if (v('c-message').length < 5) return afficherErreur('Merci d’écrire votre message.');
+        if (!document.getElementById('c-consentement').checked) return afficherErreur('Merci de cocher la case pour que je puisse vous répondre.');
+        bouton.disabled = true; bouton.textContent = 'Envoi en cours…';
+        var donnees = {
+            prenom: v('c-prenom'), nom: v('c-nom'), email: v('c-email'), telephone: v('c-tel'),
+            profil: selProfil.value, sujet: selSujet.value,
+            structure: selProfil.value === 'particulier' ? '' : v('c-structure'),
+            message: v('c-message'), consentement: true, site: v('c-site'),
+            duree: Date.now() - debut, page: params.get('depuis') || ''
+        };
+        try {
+            var r = await fetch(URL_FONCTION, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(donnees) });
+            var j = await r.json().catch(function () { return {}; });
+            if (!r.ok || !j.ok) throw new Error(j.erreur || 'envoi');
+            form.hidden = true;
+            var merci = document.getElementById('c-merci');
+            merci.hidden = false; merci.focus();
+            if (window.__gaCharge && typeof window.gtag === 'function') gtag('event', 'formulaire_contact', { sujet: selSujet.value, profil: selProfil.value });
+        } catch (err) {
+            bouton.disabled = false; bouton.textContent = 'Envoyer mon message';
+            afficherErreur('Petit souci technique, votre message n’est pas parti. Réessayez dans un instant, ou écrivez-moi directement à contact@alignerconseil.fr.');
+        }
+    });
+})();
+</script>
+<script src="assets/js/consentement.js?v=4" defer></script>
+</body>
+</html>

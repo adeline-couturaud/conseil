@@ -67,7 +67,7 @@
         if (!a || !window.__gaCharge || typeof window.gtag !== 'function') return;
         var href = a.getAttribute('href') || '';
         var nom = null;
-        if (href.indexOf('calendar.google.com') !== -1) nom = 'reservation_decouverte';
+        if (href.indexOf('calendar.google.com') !== -1 || href.indexOf('echange-decouverte') !== -1) nom = 'reservation_decouverte';
         else if (href.indexOf('mailto:') === 0) nom = 'contact_email';
         else if (href.indexOf('tel:') === 0) nom = 'contact_telephone';
         if (!nom) return;
