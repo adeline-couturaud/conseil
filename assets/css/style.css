@@ -596,9 +596,9 @@ h1 *, h2 *, h3 *, .manuscrit *, .subtitle * { font-family: inherit; }
     .photo-apropos { float: none; display: block; width: 100%; max-width: 100%; margin: 0 0 20px; }
 }
 .hero-inner img { height: auto; max-height: 640px; object-fit: cover; }
-/* Menu mobile (burger jusqu'à 1280 px : au-delà, les 9 onglets tiennent sur une ligne) */
+/* Menu mobile (burger jusqu'à 1340 px : au-delà, les 9 onglets tiennent sur une ligne) */
 .menu-toggle { display: none; }
-@media (max-width: 1280px) {
+@media (max-width: 1340px) {
     nav { position: relative; flex-direction: row !important; justify-content: space-between !important; align-items: center; }
     .menu-toggle {
         display: flex; flex-direction: column; justify-content: center; gap: 5px;
@@ -711,7 +711,7 @@ i.fas, i.fab { display: inline-block; min-width: 1em; }
 }
 
 /* Corrections du 11/12 */
-.nav-links { gap: 24px; }
+.nav-links { gap: 20px; }
 .nav-links a { white-space: nowrap; }
 /* Espace entre les boutons quand ils passent à la ligne */
 .btn { margin-top: 6px; margin-bottom: 6px; }
