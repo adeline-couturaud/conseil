@@ -719,3 +719,4 @@ i.fas, i.fab { display: inline-block; min-width: 1em; }
 .hero-title { padding-left: .12em; margin-left: -.12em; }
 
 .card a { color: #9b0047; }
+.avis-seul { max-width: 640px; margin: 0 auto; }
