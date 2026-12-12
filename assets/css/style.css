@@ -718,5 +718,6 @@ i.fas, i.fab { display: inline-block; min-width: 1em; }
 /* Titres animés : évite que la première lettre soit rognée à gauche */
 .hero-title { padding-left: .12em; margin-left: -.12em; }
 
-.card a { color: #9b0047; }
+/* Liens texte des cartes en framboise, sans toucher aux boutons (12/12) */
+.card a:not(.btn) { color: #9b0047; }
 .avis-seul { max-width: 640px; margin: 0 auto; }
