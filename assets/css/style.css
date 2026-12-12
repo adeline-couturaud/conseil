@@ -721,3 +721,13 @@ i.fas, i.fab { display: inline-block; min-width: 1em; }
 /* Liens texte des cartes en framboise, sans toucher aux boutons (12/12) */
 .card a:not(.btn) { color: #9b0047; }
 .avis-seul { max-width: 640px; margin: 0 auto; }
+
+/* Section « Vous reconnaissez-vous ? » (12/12) */
+.reco-intro { font-size: 1.1rem; max-width: 760px; margin-bottom: 24px; }
+.reco-grille { margin-top: 10px; }
+.reco-carte h3 { display: flex; align-items: center; gap: 10px; color: #174d46; margin-bottom: 12px; }
+.reco-carte h3 i { color: #fff; background: #9b0047; width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: .9rem; flex-shrink: 0; }
+.reco-carte ul { list-style: none; padding: 0; margin: 0; }
+.reco-carte li { position: relative; display: block !important; padding: 0 0 0 22px !important; margin-bottom: 10px; line-height: 1.55; }
+.reco-carte li::before { content: "✓"; position: absolute; left: 0; color: #fc942d; font-weight: 700; }
+.reco-conclusion { max-width: 760px; margin: 10px 0 18px; }
