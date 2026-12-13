@@ -39,6 +39,15 @@
         .resa-carte { background: #fff; border-radius: 16px; padding: 22px 20px; box-shadow: 0 4px 15px rgba(0,0,0,.05); border-top: 5px solid #9b0047; display: flex; flex-direction: column; }
         .resa-carte.decouverte { border-top-color: #fc942d; background: #fcf8f2; }
         .resa-carte.mise-en-avant { outline: 3px solid #fc942d; }
+        .resa-carte strong { color: #174d46; }
+        .resa-sous-titre { font-weight: 600; color: #9b0047; margin: 0 0 8px !important; }
+        .resa-seances { list-style: none; padding: 0 !important; margin: 0 0 12px; }
+        .resa-seances li { display: flex !important; justify-content: space-between; gap: 10px; padding: 6px 0 !important; border-bottom: 1px dashed #f1d9d5; }
+        .resa-seances li.top { font-weight: 700; color: #174d46; }
+        .resa-seances li.top span:first-child::before { content: "★ "; color: #fc942d; }
+        .resa-seances li span:last-child { white-space: nowrap; font-weight: 700; color: #9b0047; }
+        .resa-choix { background: #fcf8f2; border-left: 4px solid #fc942d; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px; font-weight: 600; color: #174d46; }
+        .resa-choix[hidden] { display: none; }
         .resa-carte h3 { color: #174d46; margin: 0 0 4px; font-size: 1.2rem; }
         .resa-prix { font-size: 1.5rem; font-weight: 700; color: #9b0047; margin: 4px 0 8px; font-family: 'Libre Baskerville', Georgia, serif; }
         .resa-carte p { margin: 0 0 10px; }
@@ -85,6 +94,7 @@
                     <li><span>3</span>Je choisis mon créneau</li>
                 </ol>
 
+                <p class="resa-choix" id="resa-choix" hidden></p>
                 <div class="zone-choix" role="group" aria-label="Où souhaitez-vous votre séance ?">
                     <button type="button" class="zone-btn" data-zone="37" aria-pressed="false">J’habite en Indre-et-Loire (37)<small>Tours, métropole et tout le département</small></button>
                     <button type="button" class="zone-btn" data-zone="41" aria-pressed="false">J’habite en Loir-et-Cher (41)<small>Blois et tout le département</small></button>
@@ -97,23 +107,33 @@
                         <div class="resa-carte" data-formule="presence-juste">
                             <h3>Présence Juste</h3>
                             <p class="resa-prix">390 €</p>
-                            <p>Bilan d’image, test de style, colorimétrie, morphologie, book de style et carnet de suivi offert.</p>
+                            <p><strong>Bilan d’image, test de style, colorimétrie, morphologie</strong>, book de style et carnet de suivi offert.</p>
                             <p class="resa-info">2 rendez-vous (2h puis 3h minimum). Vous réservez le premier. Acompte de réservation de 80 € (20 %), déduit du tarif. Paiement en plusieurs fois possible.</p>
                             <a class="btn" data-slug="presence-juste" href="https://cal.com/adeline-aligner-conseil" target="_blank" rel="noopener noreferrer">Choisir mon créneau</a>
                         </div>
                         <div class="resa-carte" data-formule="image-alignee">
                             <h3>Image Alignée</h3>
                             <p class="resa-prix">990 € <small style="font-size:.6em">890 € pour les 3 premières clientes</small></p>
-                            <p>Présence Juste, dressing ou shopping, préparation d’entretien ou de prise de parole, shooting de 30 minutes avec une photographe professionnelle, 1 mois de suivi WhatsApp. <a href="image-alignee.html">En savoir plus</a></p>
+                            <p><strong>Présence Juste + dressing ou shopping</strong>, préparation d’entretien ou de prise de parole, <strong>shooting avec une photographe professionnelle</strong>, 1 mois de suivi WhatsApp. <a href="image-alignee.html">En savoir plus</a></p>
                             <p class="resa-info">Vous réservez le premier rendez-vous (2h). Acompte de réservation de 200 € (environ 20 %), déduit du tarif. Il bloque aussi la séance avec la photographe. Paiement en plusieurs fois possible.</p>
                             <a class="btn" data-slug="image-alignee" href="https://cal.com/adeline-aligner-conseil" target="_blank" rel="noopener noreferrer">Choisir mon créneau</a>
                         </div>
                         <div class="resa-carte" data-formule="seance-a-la-carte">
                             <h3>Séance à la carte</h3>
-                            <p class="resa-prix">de 90 € à 210 €</p>
-                            <p>Colorimétrie, morphologie silhouette ou visage, style, préparation d’entretien… Vous indiquez votre séance en réservant.</p>
-                            <p class="resa-info">Acompte de réservation de 30 €, déduit du prix de la séance. <a href="/#individuel">Voir les tarifs à la carte</a>.</p>
-                            <a class="btn" data-slug="seance-a-la-carte" href="https://cal.com/adeline-aligner-conseil" target="_blank" rel="noopener noreferrer">Choisir mon créneau</a>
+                            <p class="resa-sous-titre">Colorimétrie, morphologie, style…</p>
+                            <ul class="resa-seances">
+                                <li class="top"><span>Colorimétrie</span><span>110 €</span></li>
+                                <li class="top"><span>Morphologie silhouette</span><span>110 €</span></li>
+                                <li class="top"><span>Morphologie visage</span><span>110 €</span></li>
+                                <li><span>Style vestimentaire</span><span>120 €</span></li>
+                                <li><span>Diagnostic image et posture</span><span>140 €</span></li>
+                                <li><span>Préparation d’entretien ou prise de parole</span><span>140 €</span></li>
+                                <li><span>Présence pro et communication</span><span>120 €</span></li>
+                                <li><span>Tri de dressing</span><span>210 €</span></li>
+                                <li><span>Shopping accompagné</span><span>90 €/h</span></li>
+                            </ul>
+                            <p class="resa-info"><strong>★ Les plus demandées.</strong> Choisissez votre créneau, puis <strong>indiquez votre séance dans le formulaire</strong>. Acompte de réservation de 30 €, déduit du prix.</p>
+                            <a class="btn" data-slug="seance-a-la-carte" href="https://cal.com/adeline-aligner-conseil" target="_blank" rel="noopener noreferrer">Réserver ma séance à la carte</a>
                         </div>
                         <div class="resa-carte decouverte" data-formule="decouverte">
                             <h3>Pas encore sûre ?</h3>
@@ -194,10 +214,10 @@
         });
         var V = {
             'presence-juste': zone === 'visio'
-                ? ['Présence Juste en ligne', '290 €', 'Bilan d’image et test de style, puis colorimétrie et morphologie sur questionnaire et photos. Book de style et carnet de suivi en PDF.', '2 visios de 1h30. Vous réservez la première. Acompte de réservation de 60 € (20 %), déduit du tarif. Paiement en plusieurs fois possible.']
+                ? ['Présence Juste en ligne', '290 €', '<strong>Bilan d’image et test de style, puis colorimétrie et morphologie</strong> sur questionnaire et photos. Book de style et carnet de suivi en PDF.', '2 visios de 1h30. Vous réservez la première. Acompte de réservation de 60 € (20 %), déduit du tarif. Paiement en plusieurs fois possible.']
                 : null,
             'image-alignee': zone === 'visio'
-                ? ['Image Alignée en ligne', '590 €', 'Présence Juste en ligne, « Mon dressing en questions », sélection shopping de 15 pièces, préparation d’entretien ou de prise de parole, conseils pour votre photo de profil, 1 mois de suivi WhatsApp.', '4 visios. Vous réservez la première (1h30). Acompte de réservation de 120 € (20 %), déduit du tarif. Paiement en plusieurs fois possible. Pas de shooting à distance.']
+                ? ['Image Alignée en ligne', '590 €', '<strong>Présence Juste en ligne + « Mon dressing en questions »</strong>, sélection shopping de 15 pièces, préparation d’entretien ou de prise de parole, conseils pour votre photo de profil, 1 mois de suivi WhatsApp.', '4 visios. Vous réservez la première (1h30). Acompte de réservation de 120 € (20 %), déduit du tarif. Paiement en plusieurs fois possible. Pas de shooting à distance.']
                 : null
         };
         Object.keys(V).forEach(function (k) {
@@ -208,7 +228,7 @@
                 carte.querySelector('h3').textContent = V[k][0];
                 carte.querySelector('.resa-prix').textContent = V[k][1];
                 var ps = carte.querySelectorAll('p:not(.resa-prix)');
-                ps[0].textContent = V[k][2];
+                ps[0].innerHTML = V[k][2];
                 ps[1].textContent = V[k][3];
             }
         });
@@ -219,15 +239,18 @@
         });
         bloc.hidden = false;
         try { localStorage.setItem('ac_zone', zone); } catch (e) {}
-        if (defiler) bloc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('resa-choix').hidden = true;
+        var cible = document.querySelector('.resa-carte.mise-en-avant') || bloc;
+        if (defiler) cible.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     boutons.forEach(function (b) { b.addEventListener('click', function () { choisir(b.dataset.zone, true); }); });
     var params = new URLSearchParams(location.search);
     var f = params.get('formule');
-    if (f) { var c = document.querySelector('[data-formule="' + f + '"]'); if (c) c.classList.add('mise-en-avant'); }
+    var NOMS = { 'presence-juste': 'Présence Juste', 'image-alignee': 'Image Alignée', 'seance-a-la-carte': 'une séance à la carte (colorimétrie, morphologie…)', 'decouverte': 'un échange découverte' };
+    if (f) { var c = document.querySelector('[data-formule="' + f + '"]'); if (c) { c.classList.add('mise-en-avant'); if (NOMS[f]) { var m = document.getElementById('resa-choix'); m.textContent = 'Vous avez choisi ' + NOMS[f] + '. Indiquez où vous habitez pour voir les créneaux :'; m.hidden = false; } } }
     var z = params.get('zone');
     if (!z) { try { z = localStorage.getItem('ac_zone'); } catch (e) {} }
-    if (z) choisir(z, false);
+    if (z) choisir(z, !!f);
 })();
 </script>
 <script>
