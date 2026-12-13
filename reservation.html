@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Réserver une séance de conseil en image | Tours, Blois, visio | Aligner Conseil</title>
+    <meta name="description" content="Réservez en ligne votre accompagnement conseil en image : choisissez votre zone (Indre-et-Loire, Loir-et-Cher ou visio), votre formule et votre créneau. Acompte déduit du tarif.">
+    <link rel="canonical" href="https://alignerconseil.fr/reservation.html">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Adeline Couturaud">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Aligner Conseil">
+    <meta property="og:url" content="https://alignerconseil.fr/reservation.html">
+    <meta property="og:title" content="Réserver ma séance avec Adeline, conseillère en image">
+    <meta property="og:description" content="Indre-et-Loire, Loir-et-Cher ou visio : choisissez votre formule et votre créneau en quelques clics.">
+    <meta property="og:image" content="https://alignerconseil.fr/assets/img/partage-aligner-conseil.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <link rel="stylesheet" href="assets/css/style.css?v=15">
+    <style>
+        .zone-choix { display: flex; flex-wrap: wrap; gap: 12px; margin: 10px 0 26px; }
+        .zone-btn { flex: 1 1 220px; border: 2px solid #174d46; background: #fff; color: #174d46; border-radius: 16px; padding: 16px 18px; font: inherit; font-weight: 600; cursor: pointer; text-align: left; transition: background .2s, color .2s; }
+        .zone-btn small { display: block; font-weight: 400; opacity: .85; margin-top: 4px; }
+        .zone-btn[aria-pressed="true"], .zone-btn:hover { background: #174d46; color: #fff; }
+        .zone-btn:focus-visible { outline: 3px solid #fc942d; outline-offset: 2px; }
+        .resa-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+        .resa-carte { background: #fff; border-radius: 16px; padding: 22px 20px; box-shadow: 0 4px 15px rgba(0,0,0,.05); border-top: 5px solid #9b0047; display: flex; flex-direction: column; }
+        .resa-carte.decouverte { border-top-color: #fc942d; background: #fcf8f2; }
+        .resa-carte.mise-en-avant { outline: 3px solid #fc942d; }
+        .resa-carte h3 { color: #174d46; margin: 0 0 4px; font-size: 1.2rem; }
+        .resa-prix { font-size: 1.5rem; font-weight: 700; color: #9b0047; margin: 4px 0 8px; font-family: 'Libre Baskerville', Georgia, serif; }
+        .resa-carte p { margin: 0 0 10px; }
+        .resa-info { font-size: .9rem; color: #444; }
+        .resa-info a { color: #9b0047; }
+        .resa-carte .btn { margin-top: auto; align-self: stretch; text-align: center; }
+        .resa-lieu { background: #f1d9d5; border-radius: 12px; padding: 12px 16px; margin: 0 0 20px; }
+        .resa-etapes { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 18px; padding: 0; list-style: none; font-weight: 600; color: #174d46; }
+        .resa-etapes span { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: #9b0047; color: #fff; align-items: center; justify-content: center; margin-right: 6px; font-size: .85rem; }
+        [hidden] { display: none !important; }
+        .titre-page { font-family: 'Libre Baskerville', Georgia, serif; color: #174d46; font-size: 2rem; margin: 4px 0 14px; }
+    </style>
+</head>
+<body>
+<div class="global-container">
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="/" aria-label="Accueil Aligner Conseil"><img src="assets/img/logo-aligner-conseil.svg" alt="Aligner Conseil by Adeline C." width="1422" height="580"></a>
+            </div>
+            <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+            <div class="nav-links" id="menu-principal">
+                <a href="/">Accueil</a>
+                <a href="/#apropos">À propos</a>
+                <a href="/#acompagnements">Accompagnements</a>
+                <a href="/#individuel">Formules</a>
+                <a href="ateliers-conseil-en-image.html">Collectif</a>
+                <a href="colorimetrie.html">Colorimétrie</a>
+                <a href="formation.html">Formation pro</a>
+                <a href="carte-cadeau.html" class="nav-cadeau"><i class="fas fa-gift"></i> Carte cadeau</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="reserver">
+            <div class="container">
+                <p class="manuscrit">On se retrouve où ?</p>
+                <h1 class="titre-page">Réserver ma séance</h1>
+                <ol class="resa-etapes">
+                    <li><span>1</span>Je choisis où</li>
+                    <li><span>2</span>Je choisis ma formule</li>
+                    <li><span>3</span>Je choisis mon créneau</li>
+                </ol>
+
+                <div class="zone-choix" role="group" aria-label="Où souhaitez-vous votre séance ?">
+                    <button type="button" class="zone-btn" data-zone="37" aria-pressed="false">J’habite en Indre-et-Loire (37)<small>Tours, métropole et tout le département</small></button>
+                    <button type="button" class="zone-btn" data-zone="41" aria-pressed="false">J’habite en Loir-et-Cher (41)<small>Blois et tout le département</small></button>
+                    <button type="button" class="zone-btn" data-zone="visio" aria-pressed="false">Ailleurs en France<small>En visio, partout</small></button>
+                </div>
+
+                <div id="resa-formules" hidden>
+                    <p class="resa-lieu" id="resa-lieu"></p>
+                    <div class="resa-grille">
+                        <div class="resa-carte" data-formule="presence-juste">
+                            <h3>Présence Juste</h3>
+                            <p class="resa-prix">340 €</p>
+                            <p>Bilan d’image, test de style, colorimétrie, morphologie, book de style et carnet de suivi offert.</p>
+                            <p class="resa-info">2 rendez-vous (2h puis 3h minimum). Vous réservez le premier. Acompte en ligne de 100 €, déduit du tarif. Paiement en plusieurs fois possible.</p>
+                            <a class="btn" data-slug="presence-juste" href="https://cal.com/adeline-aligner-conseil" target="_blank" rel="noopener noreferrer">Choisir mon créneau</a>
+                        </div>
+                        <div class="resa-carte" data-formule="image-alignee">
+                            <h3>Image Alignée</h3>
+                            <p class="resa-prix">790 €</p>
+                            <p>Présence Juste, dressing ou shopping, préparation d’entretien ou de prise de parole, shooting avec une photographe professionnelle, 1 mois de suivi WhatsApp.</p>
+                            <p class="resa-info">Vous réservez le premier rendez-vous (2h). Acompte en ligne de 200 €, déduit du tarif. Paiement en plusieurs fois possible.</p>
+                            <a class="btn" data-slug="image-alignee" href="https://cal.com/adeline-aligner-conseil" target="_blank" rel="noopener noreferrer">Choisir mon créneau</a>
+                        </div>
+                        <div class="resa-carte" data-formule="seance-a-la-carte">
+                            <h3>Séance à la carte</h3>
+                            <p class="resa-prix">de 90 € à 210 €</p>
+                            <p>Colorimétrie, morphologie silhouette ou visage, style, préparation d’entretien… Vous indiquez votre séance en réservant.</p>
+                            <p class="resa-info">Acompte en ligne de 30 €, déduit du prix de la séance. <a href="/#individuel">Voir les tarifs à la carte</a>.</p>
+                            <a class="btn" data-slug="seance-a-la-carte" href="https://cal.com/adeline-aligner-conseil" target="_blank" rel="noopener noreferrer">Choisir mon créneau</a>
+                        </div>
+                        <div class="resa-carte decouverte" data-formule="decouverte">
+                            <h3>Pas encore sûre ?</h3>
+                            <p class="resa-prix">Gratuit</p>
+                            <p>Un échange découverte de 30 minutes, par téléphone ou en visio, pour choisir ensemble ce qui vous correspond.</p>
+                            <p class="resa-info">Sans engagement. Idéal aussi pour la formule Visibilité, sur devis.</p>
+                            <a class="btn btn-secondary" href="https://0b9e-contact.systeme.io/echange-decouverte" target="_blank" rel="noopener noreferrer">Réserver mon échange découverte</a>
+                        </div>
+                    </div>
+                </div>
+                <p class="lien-question"><a href="contact.html?sujet=prestation">Une question avant de réserver ? Écrivez-moi</a> · <a href="tel:+33685239918">06 85 23 99 18</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <p class="footer-titre">Aligner Conseil</p>
+                <p>Révéler l’humain, renforcer l’impact.<br>Conseil en image, posture, communication et formation.</p>
+                <p>Tours · Blois · Centre-Val de Loire · Distanciel</p>
+            </div>
+            <div>
+                <p class="footer-titre">Pages</p>
+                <p><a href="/">Conseil en image</a><br><a href="presence-juste.html">Présence Juste</a><br><a href="colorimetrie.html">Colorimétrie à Tours et Blois</a><br><a href="morphologie.html">Morphologie silhouette</a><br><a href="ateliers-conseil-en-image.html">Ateliers conseil en image</a><br><a href="formation.html">Formation professionnelle</a><br><a href="conseil-en-image-tours.html">Conseil en image à Tours</a><br><a href="conseil-en-image-blois.html">Conseil en image à Blois</a><br><a href="accompagnement-a-distance.html">Conseil en image à distance</a><br><a href="mon-carnet-aligne.html">Mon Carnet Aligné</a></p>
+            </div>
+            <div>
+                <p class="footer-titre">Contact</p>
+                <p><a href="reservation.html">Réserver une séance</a><br><a href="contact.html">Formulaire de contact</a><br><a href="mailto:contact@alignerconseil.fr">contact@alignerconseil.fr</a><br><a href="tel:+33685239918">06 85 23 99 18</a></p>
+                <p class="reseaux">
+                    <a href="https://www.instagram.com/adeline.revele.ton.image/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://fr.linkedin.com/in/adelinecouturaud" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.youtube.com/@alignerconseil" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.facebook.com/profile.php?id=61591302970424" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                </p>
+            </div>
+        </div>
+        <p class="footer-bas">© Aligner Conseil, Adeline Couturaud EI · <a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="#" data-gerer-cookies>Gérer les cookies</a></p>
+    </footer>
+</div>
+<script>
+    document.querySelectorAll('.hero-title span').forEach((span, index) => {
+        span.style.setProperty('--span-index', index);
+    });
+    (function () {
+        var btn = document.querySelector('.menu-toggle');
+        var nav = document.querySelector('nav');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+            var open = nav.classList.toggle('menu-ouvert');
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            btn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+        });
+        document.querySelectorAll('.nav-links a').forEach(function (a) {
+            a.addEventListener('click', function () { nav.classList.remove('menu-ouvert'); btn.setAttribute('aria-expanded', 'false'); });
+        });
+    })();
+</script>
+<script>
+(function () {
+    var LIEUX = {
+        '37': '📍 Indre-et-Loire : déplacement offert. La séance a lieu chez vous ou dans un salon de thé partenaire à Tours. Je vous confirme le lieu sous 48 h.',
+        '41': '📍 Loir-et-Cher : déplacement offert. La séance a lieu chez vous ou dans un salon de thé partenaire à Blois. Je vous confirme le lieu sous 48 h.',
+        'visio': 'En visio (Google Meet), partout en France : prévoyez une connexion stable et, pour la colorimétrie, une lumière naturelle.'
+    };
+    var BASE = 'https://cal.com/adeline-aligner-conseil/';
+    var boutons = document.querySelectorAll('.zone-btn');
+    var bloc = document.getElementById('resa-formules');
+    function choisir(zone, defiler) {
+        if (!LIEUX[zone]) return;
+        boutons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.zone === zone ? 'true' : 'false'); });
+        document.getElementById('resa-lieu').textContent = LIEUX[zone];
+        document.querySelectorAll('[data-slug]').forEach(function (a) {
+            var lien = 'adeline-aligner-conseil/' + a.dataset.slug + '-' + zone;
+            a.href = BASE + a.dataset.slug + '-' + zone;
+            a.setAttribute('data-cal-link', lien);
+            a.setAttribute('data-cal-config', '{"layout":"month_view","theme":"light"}');
+        });
+        bloc.hidden = false;
+        try { localStorage.setItem('ac_zone', zone); } catch (e) {}
+        if (defiler) bloc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    boutons.forEach(function (b) { b.addEventListener('click', function () { choisir(b.dataset.zone, true); }); });
+    var params = new URLSearchParams(location.search);
+    var f = params.get('formule');
+    if (f) { var c = document.querySelector('[data-formule="' + f + '"]'); if (c) c.classList.add('mise-en-avant'); }
+    var z = params.get('zone');
+    if (!z) { try { z = localStorage.getItem('ac_zone'); } catch (e) {} }
+    if (z) choisir(z, false);
+})();
+</script>
+<script>
+(function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+Cal("init", { origin: "https://cal.com" });
+Cal("ui", { theme: "light", cssVarsPerTheme: { light: { "cal-brand": "#9b0047" } }, hideEventTypeDetails: false, layout: "month_view" });
+</script>
+<script src="assets/js/consentement.js?v=5" defer></script>
+</body>
+</html>
