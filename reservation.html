@@ -192,6 +192,31 @@
             a.setAttribute('data-cal-link', lien);
             a.setAttribute('data-cal-config', '{"layout":"month_view","theme":"light"}');
         });
+        var V = {
+            'presence-juste': zone === 'visio'
+                ? ['Présence Juste en ligne', '290 €', 'Bilan d’image et test de style, puis colorimétrie et morphologie sur questionnaire et photos. Book de style et carnet de suivi en PDF.', '2 visios de 1h30. Vous réservez la première. Acompte en ligne de 100 €, déduit du tarif. Paiement en plusieurs fois possible.']
+                : null,
+            'image-alignee': zone === 'visio'
+                ? ['Image Alignée en ligne', '590 €', 'Présence Juste en ligne, « Mon dressing en questions », sélection shopping de 15 pièces, préparation d’entretien ou de prise de parole, conseils pour votre photo de profil, 1 mois de suivi WhatsApp.', '4 visios. Vous réservez la première (1h30). Acompte en ligne de 200 €, déduit du tarif. Paiement en plusieurs fois possible. Pas de shooting à distance.']
+                : null
+        };
+        Object.keys(V).forEach(function (k) {
+            var carte = document.querySelector('[data-formule="' + k + '"]');
+            if (!carte.dataset.orig) carte.dataset.orig = carte.innerHTML;
+            carte.innerHTML = carte.dataset.orig;
+            if (V[k]) {
+                carte.querySelector('h3').textContent = V[k][0];
+                carte.querySelector('.resa-prix').textContent = V[k][1];
+                var ps = carte.querySelectorAll('p:not(.resa-prix)');
+                ps[0].textContent = V[k][2];
+                ps[1].textContent = V[k][3];
+            }
+        });
+        document.querySelectorAll('[data-slug]').forEach(function (a) {
+            a.href = BASE + a.dataset.slug + '-' + zone;
+            a.setAttribute('data-cal-link', 'adeline-aligner-conseil/' + a.dataset.slug + '-' + zone);
+            a.setAttribute('data-cal-config', '{"layout":"month_view","theme":"light"}');
+        });
         bloc.hidden = false;
         try { localStorage.setItem('ac_zone', zone); } catch (e) {}
         if (defiler) bloc.scrollIntoView({ behavior: 'smooth', block: 'start' });
