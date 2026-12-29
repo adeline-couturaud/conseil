@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'"><link rel="stylesheet" href="polices.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier couleurs</title>
+<style>
+:root{color-scheme:light;--ink:#2b2224;--soft:#6b5e5a;--plum:#9b0047;--green:#174d46;--rose:#f1d9d5;--cream:#fcf8f2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Libre Baskerville",Georgia,serif;margin:0;line-height:1.2}
+h2{font-size:19px}p{margin:0}
+button,.file{font:600 15px/1.2 Inter,system-ui,sans-serif;min-height:44px;padding:10px 16px;border:1.5px solid var(--green);border-radius:22px;background:transparent;color:var(--green);cursor:pointer}
+button[aria-pressed=true]{background:var(--green);color:#fff}
+:focus-visible,.file:focus-within{outline:3px solid #fc942d;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+small{font-size:14px;color:var(--soft);display:block}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--green);color:#fff;padding:14px max(16px,4vw);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+header h1{font-size:23px}
+.file{background:var(--cream);border-color:var(--cream);display:inline-flex;align-items:center;position:relative;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:16px}
+main{display:grid;grid-template-columns:minmax(0,1fr);max-width:1240px;margin:auto}
+#stage{position:sticky;top:0;z-index:2;background:#d6d6d6;padding:8px;text-align:center}
+canvas{display:block;margin:auto;height:min(50vh,520px);aspect-ratio:4/5;max-width:100%;touch-action:none;cursor:grab;background:#e4e4e4}
+#hint{font-size:14px;color:#2b2b2b;padding-top:6px}
+#panel{padding:20px max(16px,4vw) 40px;display:grid;gap:28px;align-content:start}
+section{display:grid;gap:12px}
+@media(min-width:760px){main{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}#stage{align-self:start;min-height:100vh;display:grid;align-content:center}canvas{height:min(80vh,820px)}}
+</style>
+<header><h1>Atelier couleurs</h1><label class="file">Choisir une photo<input id="photo" type="file" accept="image/*"></label></header>
+<main>
+<div id="stage"><canvas id="c" width="800" height="1000" role="img" aria-label="Portrait avec un tissu de couleur sous le visage"></canvas><p id="hint" aria-live="polite">Portrait d'exemple</p></div>
+<div id="panel">
+<style>
+input[type=range]{width:100%;height:44px;accent-color:var(--plum)}
+label.l{font-size:15px;font-weight:500}
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sw button{border:0;border-radius:0;background:none;padding:0;color:var(--ink);font-weight:500;font-size:13px;text-align:left;display:grid;gap:5px;align-content:start}
+.sw i{display:block;height:52px;border-radius:12px;border:1px solid #0002}
+.sw button[aria-pressed=true]{background:none;color:var(--plum);font-weight:600}
+.sw button[aria-pressed=true] i{outline:3px solid var(--plum);outline-offset:2px}
+#thumbs button{padding:0;width:56px;height:70px;border-radius:10px;overflow:hidden;border:2px solid #d8c3bd}#thumbs button[aria-pressed=true]{border-color:var(--plum);background:none}#thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.v{background:var(--rose);border-radius:18px;padding:16px;display:grid;gap:10px}
+.v button[aria-pressed=true]{background:var(--plum);border-color:var(--plum)}
+</style>
+<section><h2>La photo</h2><div class="row" id="thumbs" hidden></div>
+<div class="row"><button id="mv" aria-pressed="true">Déplacer</button><button id="wb" aria-pressed="false">Corriger la lumière</button><button id="wb0" hidden>Annuler la correction</button></div>
+<div><label class="l" for="zoom">Agrandir</label><input id="zoom" type="range" min="0.5" max="3" step="0.01" value="1"></div>
+<small>Lumière naturelle, visage démaquillé. La photo reste sur l'appareil.</small></section>
+<section><h2>Les duels de couleurs</h2><div id="duels"></div></section>
+<section><h2>Poser un tissu</h2>
+<div class="row"><button id="m4">4 saisons</button><button id="m12">12 saisons</button></div>
+<div class="row" id="seasons"></div>
+<div class="sw" id="sw"></div>
+<div class="row"><button id="cmp" aria-pressed="true">Comparer deux couleurs</button><span id="sides" class="row"><button id="sa" aria-pressed="true">Gauche</button><button id="sb" aria-pressed="false">Droite</button></span><button id="nude" aria-pressed="false">Sans tissu</button></div>
+<div class="v"><p><b id="cur"></b> : quel effet sur le visage&nbsp;?</p><div class="row" id="verd"></div></div></section>
+<section><h2>Bijoux</h2><div class="row" id="metal"></div></section>
+<section><h2>Couleur de cheveux</h2>
+<div class="row"><button id="br" aria-pressed="false">Pinceau</button><button id="er" aria-pressed="false">Gomme</button><button id="hc">Tout effacer</button></div>
+<div class="sw" id="hair"></div>
+<div><label class="l" for="size">Taille du pinceau</label><input id="size" type="range" min="10" max="120" value="50"></div>
+<div><label class="l" for="force">Intensité</label><input id="force" type="range" min="0.2" max="1" step="0.05" value="0.75"></div></section>
+<style>
+#duels{display:grid;gap:14px}#duels p{font-weight:500;margin-bottom:6px;font-size:15px}#duels button{display:inline-flex;gap:8px;align-items:center;font-weight:500;color:var(--ink);padding:8px 14px}#duels button[aria-pressed=true]{color:#fff}#duels i{width:22px;height:22px;border-radius:50%;border:1px solid #0003;flex:none}
+#sum{display:grid;gap:10px}.bar{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.bar div{display:flex;flex-wrap:wrap;gap:6px;min-height:28px;align-items:center}.bar b{width:28px;height:28px;border-radius:50%;border:1px solid #0002}.bar b.off{opacity:.45;border-radius:4px;width:20px;height:20px}
+#prenom{font:16px Inter,system-ui,sans-serif;width:100%;min-height:44px;border:1px solid #8d7d78;border-radius:12px;padding:8px 14px;background:#fff;color:var(--ink)}
+</style>
+<section><h2>Bilan de la séance</h2>
+<div><label class="l" for="prenom">Prénom de la cliente</label><input id="prenom" autocomplete="off"></div>
+<div id="sum"></div>
+<small>Rond : la couleur illumine. Petit carré : elle éteint. La conclusion se fait en séance.</small>
+<div class="row"><button id="copy">Copier le bilan</button><button id="reset">Nouvelle séance</button></div><p id="msg" aria-live="polite"></p></section>
+<small>Les couleurs varient d'un écran à l'autre : les tissus font référence.</small>
+</div></main>
+<script>
+{
+const $=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d'),W=800,H=1000;
+const P={
+"Printemps":[["Ivoire","#fff2cf"],["Beige doré","#d8b270"],["Camel clair","#c58b4e"],["Pêche","#f5a07a"],["Corail","#f06a5a"],["Rouge tomate","#d9432e"],["Jaune soleil","#f2c62b"],["Vert prairie","#65a844"],["Turquoise","#36b5ae"],["Bleu chaud","#69a8d0"],["Cognac","#a85d2d"],["Marine chaud","#244d57"]],
+"Été":[["Blanc doux","#f4f1ef"],["Gris perle","#c8cdd3"],["Taupe rosé","#a98f8a"],["Rose poudré","#d7a5b5"],["Vieux rose","#b77b8d"],["Framboise douce","#b24f72"],["Lavande","#a69ac8"],["Bleu ciel","#9dbfd7"],["Bleu grisé","#718fa5"],["Sauge froide","#8da99e"],["Prune douce","#735269"],["Marine doux","#384d61"]],
+"Automne":[["Ivoire chaud","#f2e3c2"],["Camel","#b67a3d"],["Cognac","#99512c"],["Chocolat","#5a3428"],["Terracotta","#b75b3a"],["Rouille","#a64525"],["Moutarde","#c49328"],["Olive","#747b31"],["Kaki","#6c7044"],["Canard","#1d6d69"],["Pétrole","#20575d"],["Aubergine","#593a4a"]],
+"Hiver":[["Blanc optique","#ffffff"],["Noir","#111111"],["Anthracite","#414852"],["Marine froid","#162b4d"],["Bleu cobalt","#2450c7"],["Bleu glacé","#bde2f5"],["Émeraude","#007c6e"],["Violet","#592aa5"],["Fuchsia","#c9166b"],["Framboise","#b4144d"],["Rouge cerise","#c20f2f"],["Rose glacé","#f1c5d7"]],
+"Printemps clair":[["Ivoire","#fff4d8"],["Sable","#e1c69b"],["Camel clair","#caa06a"],["Pêche","#f6b090"],["Corail clair","#f58275"],["Rose saumon","#ed8e8a"],["Jaune doux","#f4d75c"],["Vert amande","#a8c97f"],["Aqua","#70cfca"],["Turquoise clair","#4fc2be"],["Bleu ciel chaud","#8ec6db"],["Marine doux","#3f6570"]],
+"Printemps chaud":[["Ivoire doré","#fff0c5"],["Beige miel","#d7ab68"],["Camel","#ba8148"],["Abricot","#f4a261"],["Corail","#f06b55"],["Tomate","#df4933"],["Jaune soleil","#f1c421"],["Vert pomme","#79ae43"],["Vert prairie","#4d9d52"],["Turquoise","#20aaa4"],["Bleu paon clair","#2b8795"],["Cognac","#a65f2d"]],
+"Printemps vif":[["Ivoire net","#fff7de"],["Camel net","#c39150"],["Chocolat","#5b3929"],["Corail vif","#f4474e"],["Orange","#f47a20"],["Rouge tomate","#d9282f"],["Jaune citron","#f4d51f"],["Vert vif","#38a64a"],["Turquoise vif","#00afa9"],["Bleu électrique","#2574c9"],["Violet vif","#7c3fa0"],["Marine net","#173f59"]],
+"Été clair":[["Blanc doux","#f5f2f1"],["Gris perle","#d2d6dc"],["Beige rosé","#d7c2bc"],["Rose dragée","#e4b6c2"],["Framboise claire","#c96b8b"],["Lavande","#b2a7d4"],["Bleu ciel","#a9cce0"],["Bleu pervenche","#829dcb"],["Aqua froid","#8acbcb"],["Menthe froide","#a9d1c3"],["Prune claire","#8d6888"],["Marine doux","#4b6078"]],
+"Été froid":[["Blanc bleuté","#f4f6f8"],["Gris froid","#b7c0ca"],["Anthracite doux","#59616b"],["Rose froid","#d88daa"],["Framboise","#b73e69"],["Prune froide","#6e4168"],["Lavande froide","#9081b4"],["Bleu jean","#6887a8"],["Bleu marine","#304966"],["Sapin froid","#3d746c"],["Aqua grisé","#75b6b9"],["Bordeaux froid","#78364b"]],
+"Été doux":[["Écru froid","#eee9e5"],["Taupe rosé","#a68e8a"],["Gris fumé","#8a8d92"],["Vieux rose","#b57a89"],["Bois de rose","#a95e72"],["Mauve","#8c6f8f"],["Bleu ardoise","#61768a"],["Bleu grisé","#7898a7"],["Sauge","#8fa69a"],["Vert eucalyptus","#6f9184"],["Prune douce","#6f5268"],["Marine fumé","#3f5361"]],
+"Automne doux":[["Ivoire doux","#eee1c8"],["Taupe chaud","#a78e79"],["Camel doux","#b78958"],["Terracotta douce","#b76e55"],["Rose thé","#b77d78"],["Brique douce","#9a5a48"],["Sauge chaude","#9aa17a"],["Kaki doux","#7d7f58"],["Olive grisée","#737548"],["Bleu canard doux","#477d7a"],["Pétrole grisé","#3e696a"],["Brun chaud","#675044"]],
+"Automne chaud":[["Crème","#f4e1b9"],["Camel","#b87938"],["Cognac","#995128"],["Rouille","#a84424"],["Brique","#9d4735"],["Paprika","#c0522d"],["Moutarde","#c28d1d"],["Olive","#70782d"],["Vert mousse","#5f713d"],["Canard chaud","#176c68"],["Pétrole","#20575b"],["Chocolat","#593528"]],
+"Automne profond":[["Ivoire","#ead8b8"],["Camel foncé","#a86e38"],["Espresso","#3b2924"],["Chocolat","#543027"],["Rouille sombre","#8e3e25"],["Bordeaux chaud","#713b3b"],["Moutarde sombre","#9e7a22"],["Olive profond","#545d2d"],["Forêt","#244e3b"],["Canard foncé","#145b59"],["Pétrole profond","#173f48"],["Prune chaude","#533747"]],
+"Hiver vif":[["Blanc","#ffffff"],["Noir","#101010"],["Graphite","#3d4651"],["Bleu électrique","#1455d9"],["Cobalt","#2c3fbf"],["Turquoise vif","#00a6b2"],["Émeraude","#00836e"],["Violet vif","#6336b5"],["Fuchsia","#d10c73"],["Rose shocking","#eb2e86"],["Rouge cerise","#cb1030"],["Jaune glacé","#edeb58"]],
+"Hiver froid":[["Blanc optique","#ffffff"],["Noir","#111111"],["Anthracite","#444a55"],["Marine froid","#172e55"],["Bleu royal","#2e4e9e"],["Bleu glacé","#b9dcf2"],["Sapin froid","#1d685d"],["Violet froid","#56328d"],["Framboise","#b51851"],["Cranberry","#9e1b46"],["Rouge bleuté","#b81434"],["Rose glacé","#edc3d6"]],
+"Hiver profond":[["Blanc","#ffffff"],["Noir","#0e0e0f"],["Anthracite","#3b414a"],["Bleu encre","#142740"],["Cobalt sombre","#263f8d"],["Émeraude sombre","#006553"],["Sapin froid","#174c42"],["Aubergine froide","#44304d"],["Prune","#5e2d56"],["Bordeaux froid","#681f3a"],["Framboise noire","#86143e"],["Rouge profond","#991b32"]]};
+const D=[["Chaud ou froid ?",[["Corail","Printemps","Rose froid","Été froid"],["Rouge tomate","Printemps","Rouge bleuté","Hiver froid"]]],["Si c'est chaud : Printemps ou Automne ?",[["Jaune doux","Printemps clair","Moutarde","Automne"],["Vert prairie","Printemps","Kaki","Automne"],["Turquoise","Printemps","Canard","Automne"]]],["Si c'est froid : Été ou Hiver ?",[["Rose poudré","Été","Fuchsia","Hiver"],["Bleu ciel","Été","Bleu royal","Hiver froid"],["Mauve","Été doux","Violet","Hiver"]]],["Quel blanc, quel foncé ?",[["Blanc optique","Hiver","Ivoire chaud","Automne"],["Blanc doux","Été","Blanc optique","Hiver"],["Noir","Hiver","Marine froid","Hiver"],["Noir","Hiver","Chocolat","Automne"]]]];
+const pick=(n,s)=>[...P[s].find(k=>k[0]==n),s],list=()=>Object.keys(P).filter((k,i)=>S.mode==4?i<4:i>3);
+const HAIR=[['Blond doré','#d9ae62'],['Blond cendré','#b5a184'],['Cuivré','#b4562a'],['Auburn','#7c2f22'],['Châtain','#6d4a33'],['Brun froid','#3b2f2d'],['Noir','#17151a'],['Argent','#b9bcc2']];
+const V=[['+','Elle illumine'],['0','Neutre'],['-','Elle éteint']],M=[['','Aucun'],['or','Doré'],['ar','Argenté']];
+let S={mode:4,season:'Printemps',a:pick('Corail','Printemps'),b:pick('Rose froid','Été froid'),side:'a',cmp:true,nude:false,metal:'',hair:4,v:{}};
+let mode='move',raw,img,mask,layer,px=0,py=0,z=1,base=1,gain=null,queued=0;
+const mk=(w,h)=>{const k=document.createElement('canvas');k.width=w;k.height=h;return k};
+const press=(e,o)=>e.setAttribute('aria-pressed',!!o);
+
+function demo(){const k=mk(800,1000),g=k.getContext('2d');const E=(X,Y,a,b,f)=>{g.fillStyle=f;g.beginPath();g.ellipse(X,Y,a,b,0,0,7);g.fill()};
+g.fillStyle='#d9d5cf';g.fillRect(0,0,800,1000);g.fillStyle='#fff6e4';g.fillRect(600,90,150,210);
+E(400,400,215,265,'#6a4632');g.fillStyle='#6a4632';g.beginPath();g.roundRect(190,400,420,330,90);g.fill();
+g.fillStyle='#d9a688';g.fillRect(335,560,130,200);g.beginPath();g.ellipse(400,880,330,170,0,0,7);g.fill();
+g.fillStyle='#c48f72';g.beginPath();g.ellipse(400,610,68,40,0,0,7);g.fill();E(400,430,150,195,'#e6b698');
+g.fillStyle='#7a523b';g.beginPath();g.moveTo(240,420);g.bezierCurveTo(250,180,550,180,562,420);g.bezierCurveTo(520,330,440,300,380,290);g.bezierCurveTo(330,320,270,350,240,420);g.fill();
+for(const X of[340,460]){E(X,430,24,12,'#fff');E(X,430,11,11,'#5a4632');g.strokeStyle='#5a3a2a';g.lineWidth=7;g.lineCap='round';g.beginPath();g.moveTo(X-28,396);g.quadraticCurveTo(X,380,X+28,394);g.stroke()}
+g.strokeStyle='#c48f72';g.lineWidth=5;g.beginPath();g.moveTo(402,440);g.quadraticCurveTo(416,495,392,500);g.stroke();
+g.fillStyle='#b8605a';g.beginPath();g.moveTo(350,546);g.quadraticCurveTo(400,528,450,546);g.quadraticCurveTo(400,590,350,546);g.fill();return k}
+
+function setPhoto(k){raw=k;img=k;gain=null;mask=mk(k.width,k.height);layer=mk(k.width,k.height);base=Math.max(W/k.width,H/k.height);z=1;px=W/2;py=H/2;$('zoom').value=1;$('wb0').hidden=true;draw()}
+const toImg=(X,Y)=>{const s=base*z;return[(X-px)/s+raw.width/2,(Y-py)/s+raw.height/2]};
+
+function neck(g){g.beginPath();g.moveTo(0,830);g.bezierCurveTo(110,790,190,772,238,752);g.bezierCurveTo(272,738,298,744,318,768);g.bezierCurveTo(342,798,368,814,400,814);g.bezierCurveTo(432,814,458,798,482,768);g.bezierCurveTo(502,744,528,738,562,752);g.bezierCurveTo(610,772,690,790,800,830);g.lineTo(800,1000);g.lineTo(0,1000);g.closePath()}
+function cloth(col,l,r){x.save();x.beginPath();x.rect(l,0,r-l,H);x.clip();neck(x);x.clip();x.fillStyle=col;x.fillRect(0,0,W,H);
+for(const[X,o]of[[60,.13],[170,.09],[265,.14],[350,.08],[450,.08],[535,.14],[630,.09],[740,.13]]){const t=X<400?1:-1,g=x.createLinearGradient(X-28,0,X+28,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.45,`rgba(0,0,0,${o})`);g.addColorStop(.6,`rgba(255,255,255,${o})`);g.addColorStop(1,'rgba(255,255,255,0)');x.save();x.transform(1,0,-t*.35,1,t*310,0);x.fillStyle=g;x.fillRect(X-28,600,56,400);x.restore()}x.restore()}
+function render(){queued=0;const s=base*z;x.fillStyle='#e4e4e4';x.fillRect(0,0,W,H);x.save();x.translate(px,py);x.scale(s,s);x.translate(-raw.width/2,-raw.height/2);x.drawImage(img,0,0);
+const g=layer.getContext('2d');g.globalCompositeOperation='source-over';g.clearRect(0,0,layer.width,layer.height);g.drawImage(mask,0,0);g.globalCompositeOperation='source-in';g.fillStyle=HAIR[S.hair][1];g.fillRect(0,0,layer.width,layer.height);
+const f=+$('force').value;x.globalAlpha=f;x.globalCompositeOperation='color';x.drawImage(layer,0,0);x.globalAlpha=f*.45;x.globalCompositeOperation='source-over';x.drawImage(layer,0,0);x.restore();
+if(!S.nude){if(S.cmp){cloth(S.a[1],0,400);cloth(S.b[1],400,800)}else cloth(S[S.side][1],0,800)}
+if(S.metal){const q=x.createLinearGradient(300,700,500,860);(S.metal=='or'?['#8a5a12','#f3cf6b','#b07d1e','#ffe9a6']:['#6f747b','#f4f6f8','#9aa0a8','#ffffff']).forEach((k,i)=>q.addColorStop(i/3,k));x.strokeStyle=q;x.lineCap='round';x.lineWidth=11;x.setLineDash([1,13]);x.beginPath();x.moveTo(305,700);x.bezierCurveTo(325,850,475,850,495,700);x.stroke();x.setLineDash([]);x.fillStyle=q;x.beginPath();x.arc(400,832,17,0,7);x.fill()}}
+function draw(){if(!queued)queued=requestAnimationFrame(render)}
+
+const HINT={move:'Cadrage du portrait',white:'Lumière : zone blanche de référence',brush:'Couleur des cheveux',erase:'Gomme'};
+function setMode(m){mode=m;press($('mv'),m=='move');press($('wb'),m=='white');press($('br'),m=='brush');press($('er'),m=='erase');$('hint').textContent=HINT[m]}
+function white(X,Y){const[u,v]=toImg(X,Y).map(Math.round),n=6;if(u<n||v<n||u>=raw.width-n||v>=raw.height-n)return;const d=raw.getContext('2d').getImageData(u-n,v-n,2*n,2*n).data,t=[0,0,0];for(let i=0;i<d.length;i+=4)for(let j=0;j<3;j++)t[j]+=d[i+j];
+const a=t.map(q=>q/(d.length/4)),m=Math.max(...a);if(m<110||Math.min(...a)<m*.45){$('hint').textContent='Zone trop sombre ou trop colorée pour servir de blanc';return}
+gain=a.map(q=>m/q);img=mk(raw.width,raw.height);const g=img.getContext('2d');g.drawImage(raw,0,0);const D=g.getImageData(0,0,img.width,img.height),p=D.data;for(let i=0;i<p.length;i+=4){p[i]*=gain[0];p[i+1]*=gain[1];p[i+2]*=gain[2]}g.putImageData(D,0,0);$('wb0').hidden=false;setMode('move');$('hint').textContent='Lumière corrigée';draw()}
+let last=null;const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+function dab(p,q){const g=mask.getContext('2d'),s=base*z,a=toImg(...p),b=toImg(...q),w=$('size').value*2/s;g.globalCompositeOperation=mode=='erase'?'destination-out':'source-over';g.strokeStyle='#000';g.lineCap='round';g.lineWidth=w*.8;g.shadowColor='#000';g.shadowBlur=w*.2;g.beginPath();g.moveTo(...a);g.lineTo(b[0]+.1,b[1]);g.stroke();draw()}
+c.addEventListener('pointerdown',e=>{const p=pos(e);if(mode=='white')return white(...p);last=p;try{c.setPointerCapture(e.pointerId)}catch{}if(mode!='move')dab(p,p)});
+c.addEventListener('pointermove',e=>{if(!last)return;const p=pos(e);if(mode=='move'){px+=p[0]-last[0];py+=p[1]-last[1];draw()}else dab(last,p);last=p});
+for(const n of['pointerup','pointercancel'])c.addEventListener(n,()=>last=null);
+
+const key=k=>k[2]+'|'+k[0];
+function ui(){
+press($('m4'),S.mode==4);press($('m12'),S.mode==12);
+$('duels').innerHTML=D.map((g,i)=>`<div><p>${g[0]}</p><div class="row">${g[1].map((q,n)=>`<button data-d="${i},${n}" aria-pressed="${S.cmp&&!S.nude&&key(S.a)==q[1]+'|'+q[0]&&key(S.b)==q[3]+'|'+q[2]}"><i style="background:${pick(q[0],q[1])[1]}"></i>${q[0]} / ${q[2]}<i style="background:${pick(q[2],q[3])[1]}"></i></button>`).join('')}</div></div>`).join('');
+$('seasons').innerHTML=list().map(k=>`<button data-s="${k}" aria-pressed="${k==S.season}">${k}</button>`).join('');
+$('sw').innerHTML=P[S.season].map((k,i)=>`<button data-c="${i}" aria-pressed="${S[S.side][0]==k[0]&&S[S.side][2]==S.season}"><i style="background:${k[1]}"></i>${k[0]}</button>`).join('');
+$('hair').innerHTML=HAIR.map((k,i)=>`<button data-h="${i}" aria-pressed="${i==S.hair}"><i style="background:${k[1]}"></i>${k[0]}</button>`).join('');
+$('metal').innerHTML=M.map(m=>`<button data-m="${m[0]}" aria-pressed="${m[0]==S.metal}">${m[1]}</button>`).join('');
+$('cur').textContent=S[S.side][0];$('verd').innerHTML=V.map(v=>`<button data-v="${v[0]}" aria-pressed="${S.v[key(S[S.side])]==v[0]}">${v[1]}</button>`).join('');
+press($('cmp'),S.cmp);press($('nude'),S.nude);$('sides').hidden=!S.cmp;press($('sa'),S.side=='a');press($('sb'),S.side=='b');
+$('sum').innerHTML=Object.keys(P).filter(s=>list().includes(s)||Object.keys(S.v).some(k=>k.startsWith(s+'|'))).map(s=>{const f=t=>P[s].filter(k=>S.v[s+'|'+k[0]]==t).map(k=>`<b class="${t=='-'?'off':''}" style="background:${k[1]}" title="${k[0]}"></b>`).join('');return`<div class="bar"><span>${s}</span><div>${f('+')+f('-')||'<small>Pas encore testé</small>'}</div></div>`}).join('');draw()}
+$('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.s)S.season=d.s;else if(d.d){const[i,n]=d.d.split(','),q=D[i][1][n];S.a=pick(q[0],q[1]);S.b=pick(q[2],q[3]);S.cmp=true;S.nude=false;S.side='a'}else if(d.c){S[S.side]=[...P[S.season][d.c],S.season];S.nude=false}else if(d.h){S.hair=+d.h;if(mode!='brush')setMode('brush')}else if('m'in d)S.metal=d.m;else if(d.v){const k=key(S[S.side]);S.v[k]==d.v?delete S.v[k]:S.v[k]=d.v}
+else switch(b.id){case'm4':S.mode=4;S.season=S.season.split(' ')[0];break;case'm12':if(S.mode==4){S.mode=12;S.season=list().find(k=>k.startsWith(S.season+' '))}break;case'mv':setMode('move');break;case'wb':setMode('white');break;case'br':setMode('brush');break;case'er':setMode('erase');break;case'wb0':img=raw;b.hidden=true;break;case'hc':mask.getContext('2d').clearRect(0,0,mask.width,mask.height);break;case'cmp':S.cmp=!S.cmp;S.nude=false;break;case'sa':S.side='a';break;case'sb':S.side='b';break;case'nude':S.nude=!S.nude;break;case'reset':S.v={};S.metal='';$('prenom').value='';$('photo').value='';$('msg').textContent='';setPhoto(demo());setMode('move');$('hint').textContent="Portrait d'exemple";break;case'copy':copy();break}ui()});
+function copy(){const L=['Bilan couleurs'+($('prenom').value?' : '+$('prenom').value:'')];for(const s in P){const f=t=>P[s].filter(k=>S.v[s+'|'+k[0]]==t).map(k=>k[0]).join(', ');for(const[t,n]of V)if(f(t))L.push(`${s}, ${n.toLowerCase()} : ${f(t)}`)}
+if(S.metal)L.push('Dernier métal testé : '+(S.metal=='or'?'doré':'argenté'));navigator.clipboard.writeText(L.join('\n')).then(()=>$('msg').textContent='Bilan copié',()=>$('msg').textContent=L.join(' / '))}
+$('zoom').oninput=e=>{const n=+e.target.value;px=W/2+(px-W/2)*n/z;py=H/2+(py-H/2)*n/z;z=n;draw()};$('force').oninput=draw;
+const open1=(f,p)=>{const u=URL.createObjectURL(f),i=new Image;i.onload=()=>{const s=Math.min(1,1400/Math.max(i.naturalWidth,i.naturalHeight)),k=mk(Math.round(i.naturalWidth*s),Math.round(i.naturalHeight*s));k.getContext('2d').drawImage(i,0,0,k.width,k.height);URL.revokeObjectURL(u);setPhoto(k);if(p){const h=k.height*base,cy=(H-h)*.3+h/2;z=p.z;px=W/2+p.x*8;py=400+(cy-400)*z+p.y*10-(p.d||0)*10;py=Math.min(py,k.height*base*z/2);$('zoom').value=z;draw()}setMode('move')};i.onerror=()=>{URL.revokeObjectURL(u);$('hint').textContent="Photo illisible : format JPEG ou PNG attendu"};i.src=u};
+$('photo').onchange=e=>{const f=e.target.files[0];if(f){$('thumbs').hidden=true;open1(f)}};
+let shots=[];const thumb=n=>{const p=shots[n];$('thumbs').hidden=shots.length<2;[...$('thumbs').children].forEach((b,i)=>press(b,i==n));open1(p.f,p)};
+addEventListener('message',e=>{if(e.source!==parent||e.data?.ac!='photos')return;$('prenom').value=e.data.nom||'';shots=e.data.l||[];if(!shots.length)return;$('thumbs').replaceChildren(...shots.map((p,n)=>{const b=document.createElement('button'),m=document.createElement('img');m.alt='';m.src=URL.createObjectURL(p.f);b.setAttribute('aria-label',p.n);b.append(m);b.onclick=()=>thumb(n);return b}));thumb(0)});
+const hot=null;hot?.snapshot?.(()=>({S,n:$('prenom').value}));
+const start=d=>{if(d?.S){S={...S,...d.S};$('prenom').value=d.n||''}ui()};
+setPhoto(demo());if(parent!==window)parent.postMessage({ac:'pret'},location.origin);hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>

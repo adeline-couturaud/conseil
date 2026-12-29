@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'"><link rel="stylesheet" href="polices.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier silhouette</title>
+<style>
+:root{color-scheme:light;--ink:#2b2224;--soft:#6b5e5a;--plum:#9b0047;--green:#174d46;--rose:#f1d9d5;--cream:#fcf8f2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Baskerville",Georgia,serif;margin:0;line-height:1.25}h2{font-size:22px}h3{font-size:18px}p{margin:0}
+button,.file{font:600 15px/1.2 Inter,system-ui,sans-serif;min-height:44px;padding:10px 16px;border:1.5px solid var(--green);border-radius:22px;background:transparent;color:var(--green);cursor:pointer}
+button[aria-pressed=true]{background:var(--green);color:#fff}
+.go{background:var(--plum);border-color:var(--plum);color:#fff;justify-self:start}
+:focus-visible,.file:focus-within{outline:3px solid #fc942d;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}small{font-size:14px;color:var(--soft);display:block}[hidden]{display:none!important}
+input:not([type=range]):not([type=file]),textarea,select{font:16px/1.4 Inter,system-ui,sans-serif;width:100%;min-height:44px;border:1px solid #8d7d78;border-radius:12px;padding:9px 14px;background:#fff;color:var(--ink)}
+input[type=range]{width:100%;height:44px;accent-color:var(--plum)}
+label{font-size:15px;font-weight:500;display:grid;gap:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--green);color:#fff;padding:16px max(16px,4vw) 0}header h1{font-size:23px;margin-bottom:12px}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:720px}
+nav button{border:0;border-radius:14px 14px 0 0;color:#fff;padding:10px 4px;font-size:14px}nav button[aria-pressed=true]{background:var(--cream);color:var(--green)}
+main{max-width:1080px;margin:auto;padding:24px max(16px,4vw) 48px}
+main>section{display:grid;gap:20px}
+.q{display:grid;gap:14px;border-top:1px solid #dccfc9;padding-top:18px}
+</style>
+<header><h1>Atelier silhouette</h1><nav id="nav"><button data-t="0">Échange</button><button data-t="1">Repères</button><button data-t="2">Hypothèse</button><button data-t="3">Synthèse</button></nav></header>
+<main>
+<section id="t0"><h2>L'échange</h2><label for="prenom">Prénom<input id="prenom" autocomplete="off"></label><div id="qs" style="display:grid;gap:22px"></div><button class="go" data-t="1">Passer aux repères</button></section>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}#stage{background:#d6d6d6;padding:8px;margin-inline:calc(-1*max(16px,4vw))}
+canvas{display:block;margin:auto;width:min(100%,48vh,480px);height:auto;aspect-ratio:3/4;touch-action:none;background:#e6e4e1}
+.file{display:inline-flex;align-items:center;position:relative;overflow:hidden;background:var(--green);color:#fff}.file input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:16px}
+.side{display:grid;gap:18px;align-content:start}.bar{display:grid;grid-template-columns:80px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:15px}.bar i{height:22px;border-radius:11px;background:var(--plum);display:block}.bar b{text-align:right}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(min-width:760px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#stage{margin:0;align-self:start}}
+</style>
+<section id="t1" hidden><h2>Les repères</h2>
+<div class="two"><div id="stage"><canvas id="c" width="750" height="1000" role="img" aria-label="Silhouette avec trois lignes à placer : épaules, taille, hanches"></canvas></div>
+<div class="side"><div class="row"><label class="file">Choisir une photo<input id="photo" type="file" accept="image/*"></label></div>
+<p id="hint" aria-live="polite">Silhouette d'exemple</p>
+<label for="zoom">Agrandir la photo<input id="zoom" type="range" min="0.5" max="3" step="0.01" value="1"></label>
+<div id="bars" style="display:grid;gap:8px"></div>
+<div><h3>Ou avec vos mesures</h3><small>En cm, trois largeurs.</small></div>
+<div class="three"><label for="me">Épaules<input id="me" inputmode="decimal"></label><label for="mt">Taille<input id="mt" inputmode="decimal"></label><label for="mh">Hanches<input id="mh" inputmode="decimal"></label></div>
+<small>De face, bras légèrement écartés. La photo reste sur l'appareil.</small>
+<button class="go" data-t="2">Voir l'hypothèse</button></div></div></section>
+<style>
+.hyp{background:var(--green);color:#fff;border-radius:22px;padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;align-items:center}.hyp strong{font:700 76px/1 "Libre Baskerville",Georgia,serif;grid-row:span 2}
+.let button{min-width:50px;font-size:18px}.card{background:var(--rose);border-radius:18px;padding:18px;display:grid;gap:10px}
+dl{margin:0;display:grid;gap:14px}dt{font-weight:600;color:var(--plum)}dd{margin:2px 0 0}
+</style>
+<section id="t2" hidden><h2>L'hypothèse</h2>
+<div class="hyp"><strong id="hl"></strong><p id="hw"></p><p id="hn" style="font-size:14px"></p></div>
+<div class="q" id="ask"></div>
+<div class="card"><h3>Conclusion</h3><p>L'essayage et le mouvement complètent les mesures.</p><div class="row let" id="dom"></div><label for="infl">Influence secondaire<select id="infl"></select></label></div>
+<div><h3 id="fh"></h3></div><dl id="fiche"></dl>
+<button class="go" data-t="3">Préparer la synthèse</button></section>
+<style>.sheet{background:#fff;border-radius:22px;padding:24px;display:grid;gap:16px;border:1px solid #e6dad4}.sheet .big{font:700 30px/1.2 "Libre Baskerville",Georgia,serif;color:var(--plum)}</style>
+<section id="t3" hidden><h2>La synthèse</h2>
+<div class="two"><div class="side" id="reps"></div><div class="sheet"><div><small>Synthèse morphologie</small><p class="big" id="sn"></p></div><p id="sl"></p><dl id="ss"></dl><p>Ces repères sont des options, pas une liste d'interdits. Gardez ceux qui soutiennent votre confort et l'image que vous choisissez.</p></div></div>
+<div class="row"><button class="go" id="cs">Copier la synthèse cliente</button><button id="cn">Copier mes notes</button><button id="reset">Nouvelle séance</button></div><p id="msg" aria-live="polite"></p><small>La synthèse n'est pas conservée après fermeture.</small></section>
+</main>
+<script>
+{
+const F={"A": {"lecture": "Le volume visuel se concentre davantage sous la taille. La différence peut être légère ou marquée ; la taille de vêtement ne suffit jamais à conclure.", "indices": "Bas ajusté aux hanches mais trop large à la taille ; vestes qui tombent bien aux épaules mais tirent au bassin ; hauts parfois trop amples pour obtenir la bonne taille de bas.", "hauts": "Encolures bateau, carrées ou dégagées ; manches, texture, couleur ou détail près des épaules ; vestes structurées qui s’arrêtent avant ou après la zone la plus large.", "bas": "Coupes droites, bootcut, larges souples ou jupes évasées. Une surface unie et fluide allonge ; des poches ou motifs ajoutent volontairement du relief.", "taille": "Taille dessinée par une coupe, une ceinture ou un contraste si elle souhaite la souligner. Ajuster le vêtement au bassin puis reprendre la taille est souvent plus confortable.", "test": "Comparer un haut très simple à un haut avec présence aux épaules, puis un bas rigide à un bas fluide. Où le regard se pose-t-il ?"}, "V": {"lecture": "La ligne d’épaules donne l’architecture dominante. Le buste peut être menu ou généreux ; le diagnostic repose sur les lignes, pas sur le bonnet.", "indices": "Vestes correctes au buste mais amples aux hanches ; manches ou emmanchures qui tirent ; pantalons difficiles à remplir au bassin ; haut et bas souvent dans deux tailles.", "hauts": "Encolures V, rondes ou asymétriques ; emmanchures raglan, tissus souples et lignes verticales. Une épaule structurée accentue l’allure graphique si c’est l’effet recherché.", "bas": "Jupes trapèze, pantalons droits, larges ou à détails ; couleur, texture, plis ou poches peuvent donner davantage de présence au bas.", "taille": "La taille peut rester droite ou être suggérée par un croisé, une veste ouverte ou un léger cintrage. Éviter de forcer un marquage inconfortable.", "test": "Comparer une épaule très construite à une ligne souple, puis un bas minimal à un bas plus présent. Valider l’équilibre préféré, pas un équilibre imposé."}, "H": {"lecture": "La silhouette suit une ligne relativement droite. Elle peut être fine, moyenne ou généreuse ; H ne signifie ni mince ni sans courbes.", "indices": "Ceintures qui compriment sans rester en place ; robes très cintrées qui font des plis ; pantalons corrects au bassin mais serrés à la taille ; vestes boxy parfois trop massives.", "hauts": "Vestes ouvertes, encolures nettes, lignes verticales et coupes droites pour prolonger la structure naturelle. Croisés, drapés et découpes latérales peuvent suggérer une taille.", "bas": "Coupes droites, cigarette, larges ou jupes trapèze. Une continuité de couleur allonge ; une construction taille-haute crée davantage de courbe si souhaité.", "taille": "Deux options cohérentes : respecter la ligne droite ou créer un point de taille. Préférer une ceinture souple ou un cintrage construit à une ceinture qui serre.", "test": "Essayer une silhouette colonne puis une silhouette avec taille suggérée. Photographier uniquement avec accord pour comparer l’effet global."}, "X": {"lecture": "L’équilibre haut/bas est visible et la taille crée un point d’articulation. Par rapport au 8, les lignes sont souvent plus anguleuses ou moins arrondies.", "indices": "Pièces droites qui masquent la taille ; robes ajustées au bassin mais amples au buste ou inversement ; taille de pantalon qui baille malgré un bon volume de hanches.", "hauts": "Coupes près du corps sans tension, cache-cœur, chemises cintrées, encolures dégagées. Les vestes qui suivent la taille rendent la ligne lisible.", "bas": "Taille haute ou naturelle, coupes droites, bootcut, larges maîtrisées ; jupes droites ou évasées selon l’effet souhaité.", "taille": "Le point de taille est un repère utile, jamais une obligation. Coutures princesse, ceintures moyennes et matières qui gardent leur forme le révèlent facilement.", "test": "Comparer une coupe droite non structurée à une coupe ajustée à la taille, puis moduler le volume haut et bas ensemble pour préserver ou casser volontairement la symétrie."}, "8": {"lecture": "La silhouette présente un équilibre haut/bas avec des contours plus ronds. La poitrine et le bassin peuvent être présents, sans que cela soit obligatoire.", "indices": "Vêtements qui conviennent aux courbes mais baillent à la taille ; boutonnages qui tirent ; tissus raides qui créent du volume non voulu ; longueurs qui s’arrêtent sur la zone la plus pleine.", "hauts": "Encolures V, carrées ou rondes ouvertes ; cache-cœur, découpes princesse, mailles souples. Une veste courte ou cintrée accompagne les courbes sans les comprimer.", "bas": "Pantalons et jupes qui suivent la taille et disposent d’aisance au bassin ; coupes droites, bootcut, crayon extensible ou évasées.", "taille": "Choisir d’abord l’aisance au point le plus plein, puis ajuster la taille. Les ceintures souples et les tailles anatomiques évitent la compression.", "test": "Comparer une matière raide à une matière souple, puis une taille effacée à une taille accompagnée. Vérifier la mobilité assise et en marche."}, "O": {"lecture": "La rondeur se concentre au centre, avec parfois des jambes, des bras ou des épaules plus fins. O ne décrit ni le poids ni une taille de vêtement.", "indices": "Hauts qui remontent ou tirent au ventre ; pantalons qui roulent à la taille ; vestes qui ferment au centre mais sont trop larges aux épaules ; longueurs qui coupent au point le plus large.", "hauts": "Encolures ouvertes, vestes portées ouvertes, lignes verticales, drapés latéraux et matières qui glissent sans coller. L’épaule doit rester bien placée.", "bas": "Devants plats, tailles confortables et stables, jambes droites ou légèrement fuselées ; jupes fluides ou structurées sous le ventre selon le maintien préféré.", "taille": "La ligne peut être construite sous la poitrine, au côté ou par une découpe verticale plutôt que serrée au milieu. La priorité reste la respiration et la mobilité.", "test": "Comparer une pièce trop ample à une coupe qui place précisément l’épaule, puis différentes longueurs de veste et de haut. Repérer celle qui crée la continuité souhaitée."}};
+const Q=[['Objectif',['Qu\'aimeriez-vous comprendre, choisir ou éviter plus facilement après ce rendez-vous ?','Y a-t-il une tenue ou une situation qui vous pose problème en ce moment ?']],
+['Expérience des vêtements',['Où les vêtements tirent-ils, baillent-ils, remontent-ils ou tombent-ils mal ?','Quelles pièces vous donnent immédiatement une sensation d\'aisance ou d\'allure ?','Portez-vous souvent deux tailles différentes en haut et en bas ?']],
+['Perception',['Quelle zone aimez-vous particulièrement ou souhaitez-vous davantage mettre en valeur ?','Y a-t-il une zone qui vous gêne ou limite certains vêtements ? Qu\'est-ce qui vous gêne précisément ?','Dans quelles situations ou avec quelles pièces cette gêne est-elle la plus présente ?']],
+['Préférences et limites',['Quelles sensations refusez-vous : compression, rigidité, transparence, décolleté, talons ?','Souhaitez-vous plutôt respecter vos lignes naturelles ou tester un autre équilibre visuel ?']],
+['Réalité du quotidien',['Assise prolongée, marche, conduite, port de charges, chaleur, uniforme ou dress code ?','Budget, retouches possibles et fréquence d\'entretien acceptable ?']]];
+const RE=[['ligne','Ligne ou encolure à privilégier'],['longueur','Point de taille ou longueur utile'],['volume','Volume, matière ou contraste'],['essai','Prochaine pièce à tester ou à faire retoucher']];
+const $=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d'),W=750,H=1000,L=['A','V','H','X','8','O'],N=['Épaules','Taille','Hanches'];
+const esc=t=>String(t).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt()+';');
+const B0=[[250,500,268],[292,458,440],[240,510,580]];
+let S={t:0,f:{},b:B0.map(r=>[...r]),taille:null,lignes:'nettes',centre:false,dom:null},img,px=W/2,py=H/2,z=1,base=1,grab=null,q=0;
+const v=i=>(S.f[i]||'').trim();
+
+$('qs').innerHTML=Q.map((g,i)=>`<div class="q"><h3>${g[0]}</h3>${g[1].map((k,n)=>`<label for="q${i}${n}">${k}<textarea id="q${i}${n}" rows="2"></textarea></label>`).join('')}</div>`).join('');
+$('reps').innerHTML=RE.map(r=>`<label for="${r[0]}">${r[1]}<textarea id="${r[0]}" rows="2"></textarea></label>`).join('');
+$('infl').innerHTML='<option value="">Aucune</option>'+L.map(l=>`<option>${l}</option>`).join('');
+
+function demo(){const k=document.createElement('canvas');k.width=W;k.height=H;const g=k.getContext('2d');g.fillStyle='#e6e4e1';g.fillRect(0,0,W,H);g.fillStyle='#cfc8c2';g.fillRect(0,930,W,70);
+g.fillStyle='#8f7a73';g.beginPath();g.ellipse(375,130,52,66,0,0,7);g.fill();g.fillRect(352,180,46,60);
+g.beginPath();g.moveTo(352,225);g.quadraticCurveTo(330,248,275,252);g.quadraticCurveTo(250,258,249,290);g.lineTo(282,340);g.quadraticCurveTo(296,400,292,440);g.quadraticCurveTo(246,510,240,585);g.lineTo(272,930);g.lineTo(352,930);g.lineTo(368,650);g.lineTo(382,650);g.lineTo(398,930);g.lineTo(478,930);g.lineTo(510,585);g.quadraticCurveTo(504,510,458,440);g.quadraticCurveTo(454,400,468,340);g.lineTo(501,290);g.quadraticCurveTo(500,258,475,252);g.quadraticCurveTo(420,248,398,225);g.fill();
+g.strokeStyle='#8f7a73';g.lineWidth=34;g.lineCap='round';g.lineJoin='round';for(const s of[-1,1]){g.beginPath();g.moveTo(375+s*108,275);g.lineTo(375+s*165,430);g.lineTo(375+s*205,570);g.stroke()}return k}
+function setPhoto(k){img=k;base=Math.max(W/k.width,H/k.height);if(k.width/k.height<W/H)base=H/k.height;z=1;px=W/2;py=H/2;$('zoom').value=1;draw()}
+function render(){q=0;x.fillStyle='#e6e4e1';x.fillRect(0,0,W,H);const s=base*z;x.drawImage(img,px-img.width*s/2,py-img.height*s/2,img.width*s,img.height*s);
+S.b.forEach((r,i)=>{x.lineWidth=9;x.strokeStyle='#fff';x.beginPath();x.moveTo(r[0],r[2]);x.lineTo(r[1],r[2]);x.stroke();x.lineWidth=5;x.strokeStyle='#9b0047';x.stroke();
+for(const X of[r[0],r[1]]){x.beginPath();x.arc(X,r[2],20,0,7);x.fillStyle='#9b0047';x.fill();x.lineWidth=5;x.strokeStyle='#fff';x.stroke()}
+x.font='600 27px Inter,sans-serif';const w=x.measureText(N[i]).width+28,R=r[1]+32+w<W,X=R?r[1]+32:Math.max(4,r[0]-32-w);x.fillStyle='#fffffff0';x.beginPath();x.roundRect(X,r[2]-23,w,46,23);x.fill();x.fillStyle='#2b2224';x.fillText(N[i],X+14,r[2]+10)})}
+function draw(){if(!q)q=requestAnimationFrame(render)}
+const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+c.addEventListener('pointerdown',e=>{const p=pos(e);let d=60,h=null;S.b.forEach((r,i)=>[0,1].forEach(j=>{const D=Math.hypot(r[j]-p[0],r[2]-p[1]);if(D<d){d=D;h=[i,j]}}));grab={h,p};try{c.setPointerCapture(e.pointerId)}catch{}});
+c.addEventListener('pointermove',e=>{if(!grab)return;const p=pos(e),dx=p[0]-grab.p[0],dy=p[1]-grab.p[1];grab.p=p;if(grab.h){const r=S.b[grab.h[0]],j=grab.h[1];r[j]=Math.min(W-20,Math.max(20,r[j]+dx));if(r[1]-r[0]<30)r[j]=j?r[0]+30:r[1]-30;r[2]=Math.min(H-20,Math.max(20,r[2]+dy));S.taille=null;calc()}else{px+=dx;py+=dy}draw()});
+for(const n of['pointerup','pointercancel'])c.addEventListener(n,()=>grab=null);
+$('zoom').oninput=e=>{const n=+e.target.value;px=W/2+(px-W/2)*n/z;py=H/2+(py-H/2)*n/z;z=n;draw()};
+
+const num=i=>{const n=parseFloat(v(i).replace(',','.'));return n>0?n:0};
+function data(){const m=['me','mt','mh'].map(num),cm=m.every(n=>n),d=cm?m:S.b.map(r=>r[1]-r[0]);const r=d[0]/d[2],t=d[1]/Math.min(d[0],d[2]);const mark=S.taille??(t<=.8);
+let l,w;const pr='Épaules et hanches proches';if(S.centre&&!mark){l='O';w="Volume centré sur le buste ou l'abdomen, taille peu dessinée."}else if(r>1.05){l='V';w='Épaules plus larges que les hanches.'}else if(r<.95){l='A';w='Hanches plus larges que les épaules.'}else if(!mark){l='H';w=pr+', taille peu marquée.'}else if(S.lignes=='nettes'){l='X';w=pr+', taille marquée, lignes nettes.'}else{l='8';w=pr+', taille marquée, courbes arrondies.'}
+const near=l!='O'&&(Math.abs(r-1.05)<.025||Math.abs(r-.95)<.025);return{d,cm,r,t,mark,l,w,near}}
+function calc(){const a=data(),m=Math.max(...a.d),D=S.dom||a.l,f=F[D];
+$('bars').innerHTML=`<small>${a.cm?'Vos mesures, en cm':'Largeurs relevées sur la photo, épaules = 100'}</small>`+a.d.map((n,i)=>`<div class="bar"><span>${N[i]}</span><i style="width:${n/m*100}%"></i><b>${a.cm?n:Math.round(n/a.d[0]*100)}</b></div>`).join('');
+$('hl').textContent=a.l;$('hw').textContent=a.w;$('hn').textContent=(a.cm?"D'après vos mesures.":"D'après les repères sur la photo.")+(a.near?' Vous êtes proche de la limite entre deux silhouettes : regardez une influence secondaire.':'');
+const o=(k,l)=>`<button data-k="${k}" aria-pressed="${l[1]}">${l[0]}</button>`;
+$('ask').innerHTML=`<h3>Ce que vous observez</h3><p>La taille est</p><div class="row">${o('t1',['Marquée',a.mark])}${o('t0',['Peu marquée',!a.mark])}</div><p>Les lignes sont plutôt</p><div class="row">${o('ln',['Nettes',S.lignes=='nettes'])}${o('la',['Arrondies',S.lignes!='nettes'])}</div><p>Le volume est centré sur le buste ou l'abdomen</p><div class="row">${o('c1',['Oui',S.centre])}${o('c0',['Non',!S.centre])}</div>`;
+$('dom').innerHTML=L.map(l=>`<button data-l="${l}" aria-pressed="${S.dom==l}">${l}</button>`).join('');
+$('fh').textContent=(S.dom?'Votre fiche ':'Fiche de l\'hypothèse ')+D;$('fiche').innerHTML=[['Lecture',f.lecture],["Indices d'essayage fréquents",f.indices],['Hauts et vestes',f.hauts],['Bas',f.bas],['Taille et ajustement',f.taille],['À tester pendant la séance',f.test]].map(k=>`<div><dt>${k[0]}</dt><dd>${esc(k[1])}</dd></div>`).join('');
+$('sn').textContent=v('prenom')||'Prénom à compléter';$('sl').textContent=S.dom?`Votre dominante est ${S.dom}${v('infl')&&v('infl')!=S.dom?`, avec une influence ${v('infl')}`:''}. Une lettre sert à lire quelques lignes, elle ne vous définit pas.`:'Synthèse en cours.';
+$('ss').innerHTML=(S.dom?[['Hauts et vestes',f.hauts],['Bas',f.bas],['Taille et ajustement',f.taille]].map(k=>[k[0],k[1].replace(/si elle souhaite/g,'si vous souhaitez')]):[]).concat(RE.map(r=>[r[1],v(r[0])]).filter(k=>k[1])).map(k=>`<div><dt>${k[0]}</dt><dd>${esc(k[1])}</dd></div>`).join('');$('cs').disabled=!S.dom;$('cs').style.opacity=S.dom?1:.5}
+function tab(){for(let i=0;i<4;i++)$('t'+i).hidden=i!=S.t;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==S.t));calc();draw()}
+function fill(){document.querySelectorAll('textarea,select,input:not([type=range]):not([type=file])').forEach(e=>e.value=S.f[e.id]||'')}
+document.addEventListener('input',e=>{const i=e.target;if(i.id&&!/range|file/.test(i.type)){S.f[i.id]=i.value;if(/^m[eth]$/.test(i.id))S.taille=null;calc()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.t){S.t=+d.t;tab();scrollTo(0,0)}else if(d.k){({t1:()=>S.taille=true,t0:()=>S.taille=false,ln:()=>S.lignes='nettes',la:()=>S.lignes='arrondies',c1:()=>S.centre=true,c0:()=>S.centre=false})[d.k]();calc()}else if(d.l){S.dom=S.dom==d.l?null:d.l;calc()}
+else if(b.id=='cs')copy([`Synthèse morphologie${v('prenom')?' : '+v('prenom'):''}`,$('sl').textContent,...[...$('ss').children].map(k=>k.children[0].textContent+' : '+k.children[1].textContent),"Ces repères sont des options, pas une liste d'interdits. Gardez ceux qui soutiennent votre confort et l'image que vous choisissez."],'Synthèse copiée.');
+else if(b.id=='cn'){const a=data();copy([`Notes de séance${v('prenom')?' : '+v('prenom'):''}`,...Q.flatMap((g,i)=>g[1].map((k,n)=>v('q'+i+n)?k+'\n'+v('q'+i+n):'')).filter(Boolean),`Hypothèse de l'outil : ${a.l}. ${a.w}`,S.dom?`Conclusion : ${S.dom}${v('infl')?', influence '+v('infl'):''}`:'Conclusion à compléter'],'Notes copiées.')}
+else if(b.id=='reset'){S={t:0,f:{},b:B0.map(r=>[...r]),taille:null,lignes:'nettes',centre:false,dom:null};$('photo').value='';$('msg').textContent='';fill();setPhoto(demo());$('hint').textContent="Silhouette d'exemple";tab();scrollTo(0,0)}});
+function copy(l,m){navigator.clipboard.writeText(l.join('\n\n')).then(()=>$('msg').textContent=m,()=>$('msg').textContent="La copie n'a pas marché. Réessayez.")}
+const open1=f=>{const u=URL.createObjectURL(f),i=new Image;i.onload=()=>{const s=Math.min(1,1600/Math.max(i.naturalWidth,i.naturalHeight)),k=document.createElement('canvas');k.width=Math.round(i.naturalWidth*s);k.height=Math.round(i.naturalHeight*s);k.getContext('2d').drawImage(i,0,0,k.width,k.height);URL.revokeObjectURL(u);S.taille=null;setPhoto(k);$('hint').textContent='Épaules, taille, hanches'};i.onerror=()=>{URL.revokeObjectURL(u);$('hint').textContent="Cette photo ne s'ouvre pas. Essayez avec un fichier JPEG ou PNG."};i.src=u};
+const hot=null;hot?.snapshot?.(()=>S);const start=d=>{if(d?.f)S={...S,...d};fill();tab()};
+setPhoto(demo());hot?.ready?hot.ready(start):start(hot?.data);
+$('photo').onchange=e=>{const f=e.target.files[0];if(f)open1(f)};
+addEventListener('message',e=>{if(e.source!==parent||e.data?.ac!='photos')return;const m=e.data.mes||{};S.f={...S.f,prenom:e.data.nom||'',me:m.S||'',mt:m.W||'',mh:m.H||''};fill();calc();if(e.data.l?.[0])open1(e.data.l[0].f)});
+if(parent!==window)parent.postMessage({ac:'pret'},location.origin);
+}
+</script></body></html>
