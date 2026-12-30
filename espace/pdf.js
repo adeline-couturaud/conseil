@@ -57,7 +57,8 @@ for(const n of e.childNodes){if(n.nodeType==3)texte(n,e,c);else if(n.nodeType==1
 for(const e of Z.children)await suivre(e,false);
 // coupes de page : entre deux parties si possible, sinon entre deux éléments
 const S=[...Z.querySelectorAll('.book>section')].map(R),fin=Math.max(...O.map(o=>o.b),1),P=[0];while(fin-P[P.length-1]>HAUT){const y=P[P.length-1],l=y+HAUT;let q=S.filter(s=>s.y>y+40&&s.y<=l&&s.b>l).map(s=>s.y)[0];if(!q){q=l;for(let n=0;n<60;n++){const x=A.filter(a=>a[0]<q-.5&&a[1]>q+.5&&a[1]-a[0]<HAUT*.7);if(!x.length)break;q=Math.min(...x.map(a=>a[0]))-4}if(q<y+120)q=l}P.push(q)}
-P.push(fin+1);for(let p=0;p<P.length-1;p++){if(p)D.addPage();const a=P[p],b=P[p+1];D.saveGraphicsState();D.rect(MARGE,MARGE,LARG*K,Math.min(HAUT+4,b-a)*K,null);D.clip();D.discardPath();for(const o of O)if(o.b>a+.5&&o.y<b-.5)o.p=1;else o.p=0;
+// pas de dernière feuille vide quand il ne reste qu'un bord de cadre
+while(P.length>1&&!A.some(x=>x[1]>P[P.length-1]+6))P.pop();P.push(fin+1);for(let p=0;p<P.length-1;p++){if(p)D.addPage();const a=P[p],b=P[p+1];D.saveGraphicsState();D.rect(MARGE,MARGE,LARG*K,Math.min(HAUT+4,b-a)*K,null);D.clip();D.discardPath();for(const o of O)if(o.b>a+.5&&o.y<b-.5)o.p=1;else o.p=0;
 decaler(D,MARGE,MARGE-a*K,()=>{for(const o of O)if(o.p)o.f()});D.restoreGraphicsState();D.setFont('Texte','normal');D.setFontSize(7.5);D.setTextColor(107,94,90);D.text('Aligner Conseil by Adeline C.  ·  alignerconseil.fr',105,291,{align:'center'});if(P.length>2)D.text(`${p+1} / ${P.length-1}`,201,291,{align:'right'})}
 return D.output('blob')}finally{f.remove()}};
 // toutes les opérations sont écrites dans le repère de la page web : on décale au moment de dessiner

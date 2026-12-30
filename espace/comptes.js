@@ -4,7 +4,7 @@ const URLB='https://yzcsxuhvrznvzkplfbdv.supabase.co',CLE='sb_publishable_QHYmH6
 const db=supabase.createClient(URLB,CLE,{auth:{storageKey:'espace-aligne',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 const L=document.getElementById('L'),ESC=s=>String(s??'').replace(/[&<>"']/g,m=>'&#'+m.charCodeAt()+';'),cop=x=>JSON.parse(JSON.stringify(x??null));
 const ACC=['nom','form','mode','g','ado','acc','mods','sess','mor','last','plus'],REP=['dep','ans','pre','par','parSent','mes','com','refl'],
-TRA=['bilan','bilOk','styleOk','season','colOk','sil','silOk','ret','shop','mot','pas','bookOk','teint','bk','cap','ten','va','vis','vOk','rep','car','te','etu','cov','nt','bf','finOk'];
+TRA=['bilan','bilOk','styleOk','season','colOk','sil','silOk','ret','shop','mot','pas','bookOk','teint','bk','cap','ten','va','vis','vOk','rep','car','te','etu','cov','nt','bf','finOk','pisOk','dn'];
 const pris=(c,K)=>Object.fromEntries(K.filter(k=>c[k]!==undefined).map(k=>[k,c[k]]));
 const X={db,admin:false,moi:null,pret:false,ACC,REP,TRA};window.ESP=X;
 let app=null,sale=false,enCours=false,minuteur=null,essais=0;
@@ -17,7 +17,7 @@ if(c.colOk){ajoute(['season','teint']);bk(app.cles.pal)}
 if(c.silOk){ajoute(['sil','rep']);bk(app.cles.sil)}
 if(c.vOk)ajoute(['vis']);
 if(c.bookOk){ajoute(['bk','cap','ten','va','mot','pas']);if(!c.colOk||!c.silOk){p.bk={...c.bk};if(!c.colOk)for(const k of app.cles.pal)delete p.bk[k];if(!c.silOk)for(const k of app.cles.sil)delete p.bk[k]}}
-if(c.finOk)p.finOk=true;if(c.finOk||c.last)ajoute(['mot','pas']);
+if(c.finOk)p.finOk=true;if(c.pisOk&&c.styleOk&&c.colOk){p.pisOk=true;ajoute(['dn','cap','ten','va'])}if(c.finOk||c.last)ajoute(['mot','pas']);
 if(c.te?.r){const r=Object.fromEntries(Object.entries(c.te.r).filter(([,v])=>v.s));if(Object.keys(r).length)p.te={k:0,p:c.te.p||0,r}}
 return cop(p)};
 
