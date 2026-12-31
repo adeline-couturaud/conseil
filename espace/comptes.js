@@ -17,7 +17,7 @@ if(c.colOk){ajoute(['season','teint']);bk(app.cles.pal)}
 if(c.silOk){ajoute(['sil','rep']);bk(app.cles.sil)}
 if(c.vOk)ajoute(['vis']);
 if(c.bookOk){ajoute(['bk','cap','ten','va','mot','pas']);if(!c.colOk||!c.silOk){p.bk={...c.bk};if(!c.colOk)for(const k of app.cles.pal)delete p.bk[k];if(!c.silOk)for(const k of app.cles.sil)delete p.bk[k]}}
-if(c.finOk)p.finOk=true;if(c.pisOk&&c.styleOk&&c.colOk){p.pisOk=true;ajoute(['dn','cap','ten','va'])}if(c.finOk||c.last)ajoute(['mot','pas']);
+if(c.finOk)p.finOk=true;if(c.pisOk&&c.styleOk&&(c.colOk||c.form=='carte'&&(c.sess||[]).includes('style'))){p.pisOk=true;ajoute(['dn','cap','ten','va'])}if(c.finOk||c.last)ajoute(['mot','pas']);
 if(c.te?.r){const r=Object.fromEntries(Object.entries(c.te.r).filter(([,v])=>v.s));if(Object.keys(r).length)p.te={k:0,p:c.te.p||0,r}}
 return cop(p)};
 
